@@ -1,0 +1,12 @@
+The tide gauge constants in R/sysdata.rda are adapted from:
+
+  Hart-Davis M, Dettmering D, Seitz F (2025). TICON-4: TIdal CONstants based on
+  GESLA-4 sea-level records. SEANOE. https://doi.org/10.17882/109129
+  Licensed under Creative Commons Attribution 4.0 International
+  (https://creativecommons.org/licenses/by/4.0/).
+
+Changes: records were filtered to a subset of European coastal gauges and 22
+constituents, amplitudes converted from centimetres to metres, phase lags
+wrapped to 0-360 degrees, and a datum offset (Z0) derived. The authors of
+TICON-4 do not endorse these changes. TICON-4 is derived from GESLA-4 records
+supplied by national and research data providers.
