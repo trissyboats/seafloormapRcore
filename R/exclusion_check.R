@@ -16,7 +16,15 @@
 #' - PAR compensation point (computed from surface PAR + Kd + depth if missing)
 #' - Aragonite saturation (Omega_ar undersaturation for shell-forming species)
 #' - Organic pollution (numeric concentration or logical flag)
-#' - Wave exposure (structural failure / dislodgement threshold)
+#' - Wave exposure (structural failure / dislodgement threshold), and a
+#'   minimum significant wave height (`min_hs_m`) for exposure-obligate species
+#' - Any other key in `tolerances$exclusions` (for example `ph`, `calcium`,
+#'   `ammonia`, `depth`, `host_fish_present`, `sediment_type`), applied to the
+#'   column of the same name: `min` / `max` numeric limits, `required = TRUE`
+#'   for a logical or 0/1 column, `excluded` for a vector of categories, and
+#'   `active = TRUE` to exclude every site (e.g. a harvest closure in force).
+#'   `water_temperature` is read as the general temperature limit when no
+#'   `temperature` limit is given.
 #'
 #' @param df A dataframe. Must contain at minimum a subset of the standard
 #'   column names (see **Column Naming** below). Any exclusion factor for
@@ -28,7 +36,7 @@
 #' The function recognises these column names (case-insensitive):
 #' | Variable              | Expected column name(s)          |
 #' |-----------------------|----------------------------------|
-#' | Temperature           | `temperature`, `temp`            |
+#' | Temperature           | `temperature`, `temp`, `temp_c`, `water_temperature` |
 #' | Salinity              | `salinity`, `sal`                |
 #' | Dissolved oxygen      | `dissolved_oxygen`, `do`, `do_mgl` |
 #' | Season                | `season` (auto-added by [add_season_column()]) |
@@ -81,7 +89,37 @@ check_exclusions <- function(df, tolerances) {
     names(df)[match_idx[1]]
   }
 
-  temp_col <- .find_col(c("temperature", "temp", "temp_c"))
+  # Some species packages spell a limit's field with its unit. These were
+  # read only through R's partial matching of `$` (excl$x$min finding
+  # `min_pct`); name them explicitly so the result does not depend on it.
+  .alias_field <- function(key, field, alt) {
+    if (is.list(excl[[key]]) && is.null(excl[[key]][[field]]) &&
+        !is.null(excl[[key]][[alt]])) {
+      excl[[key]][[field]] <<- excl[[key]][[alt]]
+    }
+  }
+  .alias_field("tidal_inundation",     "min", "min_pct")
+  .alias_field("tidal_inundation",     "max", "max_pct")
+  .alias_field("par_compensation",     "min", "min_mol_m2_d")
+  .alias_field("aragonite_saturation", "min", "min_omega_arag")
+
+  # Some species packages name the general limit `water_temperature`
+  wt_is_general <- is.null(excl$temperature) && !is.null(excl$water_temperature)
+  if (wt_is_general) {
+    excl$temperature <- excl$water_temperature
+  }
+  # Same as .find_col(), but the earliest candidate wins, not the earliest
+  # column in the data
+  .find_col_pref <- function(candidates) {
+    for (cand in candidates) {
+      hit <- .find_col(cand)
+      if (!is.null(hit)) return(hit)
+    }
+    NULL
+  }
+
+  temp_col <- .find_col(c("temperature", "temp", "temp_c")) %||%
+    .find_col(c("water_temperature", "water_temp"))
   sal_col  <- .find_col(c("salinity", "sal", "salinity_psu"))
   do_col   <- .find_col(c("dissolved_oxygen", "do", "do_mgl", "oxygen"))
   seas_col <- .find_col(c("season"))
@@ -314,9 +352,85 @@ check_exclusions <- function(df, tolerances) {
       reasons[wave_high] <- lapply(seq_len(n)[wave_high], function(i)
         c(reasons[[i]], sprintf("wave_exposure_too_high (%.2f > %.2f)",
                                 w[i], excl$wave_exposure$max)))
-    } else {
+    } else if (.defined(excl$wave_exposure$max)) {
       cli::cli_warn("No wave-exposure column found; skipping wave exposure exclusion.")
     }
+    # Minimum significant wave height (m) for exposure-obligate species
+    if (.defined(excl$wave_exposure$min_hs_m)) {
+      hs_col <- .find_col_pref(c("hs", "hs_m", "significant_wave_height",
+                                 "wave_height"))
+      if (!is.null(hs_col)) {
+        hs <- df[[hs_col]]
+        too_calm <- .lt(hs, excl$wave_exposure$min_hs_m)
+        excluded <- excluded | too_calm
+        reasons[too_calm] <- lapply(seq_len(n)[too_calm], function(i)
+          c(reasons[[i]], sprintf("wave_exposure_too_sheltered (Hs %.2f < %.2f m)",
+                                  hs[i], excl$wave_exposure$min_hs_m)))
+      } else {
+        cli::cli_warn("No wave-height column found; skipping minimum wave exposure exclusion.")
+      }
+    }
+  }
+
+  # ---- 11. Any other exclusion key -------------------------------------------
+  # Species packages define limits beyond the ten above (pH, calcium,
+  # ammonia, depth, host fish, excluded sediments, ...). Before 0.1.1 these
+  # were silently ignored. Each is applied against a column of the same name
+  # (or a listed alias) using whichever fields it defines:
+  #   min / max          numeric limits
+  #   required = TRUE    a logical or 0/1 column must be TRUE
+  #   excluded = c(...)  categories that exclude the site
+  #   active = TRUE      excludes every site (e.g. a harvest closure in force)
+  handled <- c("temperature", "temperature_winter", "temperature_summer",
+               "salinity", "dissolved_oxygen", "aragonite_saturation",
+               "par_compensation", "air_temperature_min", "tidal_inundation",
+               "wave_exposure", "pollution_organic")
+  if (wt_is_general) handled <- c(handled, "water_temperature")
+  aliases <- list(
+    water_temperature = c("water_temperature", "temperature", "temp",
+                          "temp_c", "water_temp"),
+    calcium           = c("calcium", "ca_mgl"),
+    ammonia           = c("ammonia", "nh3_n", "total_ammonia"),
+    depth             = c("depth", "depth_m", "water_depth"),
+    par_at_depth      = c("par_at_depth", "par", "par_d"),
+    sediment_type     = c("sediment_type", "sediment", "substrate_type",
+                          "substrate")
+  )
+  skipped <- character(0)
+  .flag <- function(hit, label) {
+    excluded <<- excluded | hit
+    reasons[hit] <<- lapply(seq_len(n)[hit], function(i)
+      c(reasons[[i]], label[i]))
+  }
+  for (key in setdiff(names(excl), handled)) {
+    spec <- excl[[key]]
+    if (!is.list(spec)) next
+    if (isTRUE(spec$active)) {
+      .flag(rep(TRUE, n), rep(paste0(key, "_active"), n))
+      next
+    }
+    has_rule <- .defined(spec$min, spec$max) || isTRUE(spec$required) ||
+      length(spec$excluded) > 0
+    if (!has_rule) next
+    col <- .find_col_pref(aliases[[key]] %||% key)
+    if (is.null(col)) { skipped <- c(skipped, key); next }
+    v <- df[[col]]
+    if (is.numeric(v) && .defined(spec$min, spec$max)) {
+      lo <- .lt(v, spec$min); hi <- .gt(v, spec$max)
+      .flag(lo, sprintf("%s_too_low (%.3g < %.3g)", key, v, .lim(spec$min)))
+      .flag(hi, sprintf("%s_too_high (%.3g > %.3g)", key, v, .lim(spec$max)))
+    }
+    if (isTRUE(spec$required)) {
+      ok <- suppressWarnings(as.logical(if (is.numeric(v)) v != 0 else v))
+      .flag(ok %in% FALSE, rep(paste0(key, "_absent"), n))
+    }
+    if (length(spec$excluded) > 0) {
+      bad <- !is.na(v) & tolower(as.character(v)) %in% tolower(spec$excluded)
+      .flag(bad, sprintf("%s_excluded (%s)", key, as.character(v)))
+    }
+  }
+  if (length(skipped) > 0) {
+    cli::cli_warn("No column found for exclusion{?s} {.val {skipped}}; skipped.")
   }
 
   # ---- Compile results -------------------------------------------------------

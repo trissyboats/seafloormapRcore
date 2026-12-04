@@ -39,14 +39,22 @@ tolerance spec defines the criterion):
 \item PAR compensation point (computed from surface PAR + Kd + depth if missing)
 \item Aragonite saturation (Omega_ar undersaturation for shell-forming species)
 \item Organic pollution (numeric concentration or logical flag)
-\item Wave exposure (structural failure / dislodgement threshold)
+\item Wave exposure (structural failure / dislodgement threshold), and a
+minimum significant wave height (\code{min_hs_m}) for exposure-obligate species
+\item Any other key in \code{tolerances$exclusions} (for example \code{ph}, \code{calcium},
+\code{ammonia}, \code{depth}, \code{host_fish_present}, \code{sediment_type}), applied to the
+column of the same name: \code{min} / \code{max} numeric limits, \code{required = TRUE}
+for a logical or 0/1 column, \code{excluded} for a vector of categories, and
+\code{active = TRUE} to exclude every site (e.g. a harvest closure in force).
+\code{water_temperature} is read as the general temperature limit when no
+\code{temperature} limit is given.
 }
 }
 \section{Column Naming}{
 
 The function recognises these column names (case-insensitive):\tabular{ll}{
    Variable \tab Expected column name(s) \cr
-   Temperature \tab \code{temperature}, \code{temp} \cr
+   Temperature \tab \code{temperature}, \code{temp}, \code{temp_c}, \code{water_temperature} \cr
    Salinity \tab \code{salinity}, \code{sal} \cr
    Dissolved oxygen \tab \code{dissolved_oxygen}, \code{do}, \code{do_mgl} \cr
    Season \tab \code{season} (auto-added by \code{\link[=add_season_column]{add_season_column()}}) \cr

@@ -1,3 +1,28 @@
+# seafloormapRcore 0.1.1
+
+## Results change for 45 of 141 species
+
+`check_exclusions()` ignored every exclusion key it did not know by name, so
+sites outside these limits were scored instead of excluded. It now applies
+them. Results change only for sites that break one of these limits; every
+other site scores exactly as in 0.1.0.
+
+* `water_temperature` is read as the general temperature limit when a
+  species gives no `temperature` limit (33 species, mostly freshwater
+  mussels, mangroves and salt marsh). A freshwater pearl mussel site at
+  27 C, above its 25 C maximum, scored High in 0.1.0; it is now excluded.
+* Any other key is applied to the column of the same name: `min` / `max`
+  limits (`ph`, `calcium`, `ammonia`, `depth`, `par_at_depth`),
+  `required = TRUE` (`host_fish_present`), `excluded` category lists
+  (`sediment_type`) and `active = TRUE` (`hab_closure`). Keys whose column
+  is missing are skipped with one warning naming them.
+* `wave_exposure` now also applies a minimum significant wave height
+  (`min_hs_m`, used by the two *Pollicipes* species) to an `hs` or
+  `wave_height` column.
+* Limit fields spelt with a unit (`min_pct`, `max_pct`, `min_mol_m2_d`,
+  `min_omega_arag`) are named explicitly. They were already applied, but
+  only through R's partial matching of `$`; results do not change.
+
 # seafloormapRcore 0.1.0
 
 * First public release. The engine was split out of oystermapR so that all
