@@ -65,16 +65,16 @@
 #'
 #' @export
 #' @examples
+#' res  <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' pred <- data.frame(lat = 56.41, lon = -5.48, species = "Asterias rubens",
+#'                    density = 3)
+#' res <- score_predation_risk(res, predator_data = pred, verbose = FALSE)
+#' # Without predator records the depth proxy is used
+#' res2 <- score_predation_risk(res, verbose = FALSE)
+#'
+#' # Needs internet access (EMODnet Biology):
 #' \dontrun{
-#' # Manual data
-#' pred <- data.frame(lat=51.5, lon=-4.1, species="Asterias rubens", density=3)
-#' result <- score_predation_risk(result, predator_data=pred, species="ostrea_edulis")
-#'
-#' # Live EMODnet fetch
-#' result <- score_predation_risk(result, fetch_live=TRUE)
-#'
-#' # Depth-proxy only (no predator data)
-#' result <- score_predation_risk(result)
+#' res <- score_predation_risk(res, fetch_live = TRUE)
 #' }
 score_predation_risk <- function(result,
                                   predator_data   = NULL,

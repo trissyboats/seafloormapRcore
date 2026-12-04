@@ -49,7 +49,7 @@ table is auditable line by line.
 A layer with no measured reliability receives \strong{no weight}. That is the
 rule that keeps the method honest: nothing enters the score on the strength
 of an argument alone, however good the argument. It is also why every
-candidate layer can be offered at once — the ones that do not reproduce
+candidate layer can be offered at once -- the ones that do not reproduce
 demote themselves, so inclusion costs nothing.
 }
 \details{
@@ -57,8 +57,8 @@ demote themselves, so inclusion costs nothing.
 of its raw values. A variable whose every observation lands in the optimal
 band scores 1.0 everywhere: it has spread 0 and takes weight 0, however
 important the species finds it and however precisely it was measured. This
-is the intended behaviour — such a variable carries no information about
-\emph{where within this survey} conditions differ — and it is why the method
+is the intended behaviour -- such a variable carries no information about
+\emph{where within this survey} conditions differ -- and it is why the method
 reports coverage separately. A zero weight means "did not discriminate
 here", never "does not matter".
 }

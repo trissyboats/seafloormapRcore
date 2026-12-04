@@ -50,25 +50,13 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#' tol    <- get_species_tolerances("ostrea_edulis")
-#'
-#' # Project under all three UKCP18-aligned scenarios
-#' proj <- project_suitability(result, tol)
-#'
-#' # Mean suitability change by scenario
+#' res  <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' proj <- project_suitability(res, example_tolerances, verbose = FALSE)
 #' proj$summary
-#'
-#' # High-risk cells: currently High but drops to Low under RCP8.5
-#' vulnerable <- subset(proj$rcp85,
-#'   result$suitability_class == "High" & suitability_class == "Low")
-#'
-#' # Custom scenario (e.g. local downscaled projection)
-#' proj2 <- project_suitability(result, tol, scenarios = NULL,
-#'   custom_deltas = list(
-#'     ukcp18_p95 = c(temperature = 3.2, salinity = -0.8)))
-#' }
+#' # A custom scenario, for example from a local downscaled projection
+#' proj2 <- project_suitability(res, example_tolerances, scenarios = NULL,
+#'   custom_deltas = list(local_2050 = c(temperature = 1.5, salinity = -0.5)),
+#'   verbose = FALSE)
 project_suitability <- function(result,
                                  tolerances,
                                  scenarios      = c("rcp26", "rcp45", "rcp85"),
@@ -218,11 +206,10 @@ project_suitability <- function(result,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' proj      <- project_suitability(result, tol)
-#' resilient <- identify_resilient_sites(proj, result, min_class = "Moderate")
-#' nrow(resilient)  # sites that stay Moderate+ even under RCP8.5
-#' }
+#' res  <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' proj <- project_suitability(res, example_tolerances, verbose = FALSE)
+#' resilient <- identify_resilient_sites(proj, res, min_class = "Moderate")
+#' nrow(resilient)
 identify_resilient_sites <- function(projections,
                                       baseline,
                                       min_class = "Moderate") {
@@ -244,11 +231,11 @@ identify_resilient_sites <- function(projections,
   out <- baseline[all_qualify, ]
   out$n_scenarios_qualifying <- n_qualifying[all_qualify]
 
+  n_scen <- length(scenario_keys)
   cli::cli_inform(c(
     "i" = paste0(sum(all_qualify), " of ", nrow(baseline),
                  " locations maintain ", min_class,
-                 "+ suitability across all ", length(scenario_keys),
-                 " scenario{?s}.")
+                 "+ suitability across all {n_scen} scenario{?s}.")
   ))
 
   out

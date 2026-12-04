@@ -53,15 +53,7 @@ operators. For pure restoration work, the \code{restoration_reef} gear type is
 always included and is the most relevant output.
 }
 \examples{
-\dontrun{
-result <- predict_oyster(survey, "ostrea_edulis")
-result <- assess_gear_feasibility(result)
-
-# Sites where longline is feasible AND suitability is High
-longline_sites <- subset(result,
-  gear_longline_feasible & suitability_class == "High")
-
-# Restoration reef sites (no farming licence needed)
-reef_sites <- subset(result, gear_restoration_reef_feasible)
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+res <- assess_gear_feasibility(res)
+colSums(res[, grep("_feasible$", names(res))])
 }

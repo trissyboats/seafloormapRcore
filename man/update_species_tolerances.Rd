@@ -23,8 +23,10 @@ update_species_tolerances(
 columns matching the environmental variables to update (e.g.
 \code{temperature}, \code{salinity}, \code{depth}).}
 
-\item{species}{Character. Species key (e.g. \code{"ostrea_edulis"}). See
-\code{list_species()}.}
+\item{species}{Character species key (e.g. \code{"ostrea_edulis"}), looked up
+in an attached species package, or a tolerance list such as
+\link{example_tolerances}. A list's update is stored under a key made from its
+Latin name (\code{"exemplum_exemplum"} for the example).}
 
 \item{update_vars}{Character vector. Variables to update parameters for.
 Defaults to all numeric scored variables present in \code{records}.}
@@ -93,32 +95,19 @@ optimiser.
 }
 
 \examples{
-\dontrun{
-# Field records with presence/absence + environmental measurements
-records <- data.frame(
-  lat      = c(51.5, 51.6, 51.7, 51.8, 51.4),
-  lon      = c(-4.1, -4.2, -4.0, -4.3, -4.0),
-  presence = c(1, 1, 0, 0, 1),
-  temperature = c(16.2, 17.1, 12.3, 11.0, 15.8),
-  salinity    = c(32, 33, 31, 30, 34),
-  depth       = c(5, 8, 15, 20, 3)
-)
-
-fit <- update_species_tolerances(
-  records = records,
-  species = "ostrea_edulis",
-  update_vars = c("temperature", "salinity", "depth")
-)
-
-# See updated parameters
-get_tolerance_posteriors("ostrea_edulis")
-
-# Re-run predict_oyster -- it will automatically use updated parameters
-result <- predict_oyster(survey, "ostrea_edulis")
-
-# Save to disk for next session
-save_tolerance_update("ostrea_edulis")
-}
+# Made-up presence/absence records with environmental values
+set.seed(1)
+records <- example_survey[, c("lat", "lon", "temperature", "salinity")]
+records$presence <- rbinom(nrow(records), 1,
+                            plogis(2 - abs(records$temperature - 15)))
+fit <- update_species_tolerances(records, example_tolerances,
+                                 update_vars = "temperature", verbose = FALSE)
+post <- get_tolerance_posteriors("exemplum_exemplum", var = "temperature")
+str(post)
+save_tolerance_update("exemplum_exemplum", path = tempdir(), verbose = FALSE)
+reset_tolerance_update("exemplum_exemplum")
+load_tolerance_update("exemplum_exemplum", path = tempdir())
+reset_tolerance_update("all")
 }
 \seealso{
 \code{\link[=get_tolerance_posteriors]{get_tolerance_posteriors()}}, \code{\link[=reset_tolerance_update]{reset_tolerance_update()}},

@@ -71,18 +71,15 @@ value relative to its data collection cost.
 }
 
 \examples{
-\dontrun{
-records <- read.csv("nbn_ostrea_edulis.csv")
-result  <- predict_oyster(survey, "ostrea_edulis")
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+# Made-up presence/absence records at the survey points
+set.seed(1)
+records <- res[, c("lat", "lon")]
+records$presence <- rbinom(nrow(res), 1, pmin(0.95, res$suitability))
 
-imp <- permutation_importance(result, records, n_permutations = 100)
-print(imp)
-# Variable        Importance  Rank
-# temperature     0.183       1
-# salinity        0.091       2
-# depth           0.045       3
-# ...
-}
+imp <- permutation_importance(res, records, n_permutations = 10,
+                              verbose = FALSE)
+imp
 }
 \references{
 Breiman (2001) Machine Learning 45:5-32.

@@ -16,7 +16,7 @@ warning.}
 
 \item{attempted_failed}{Optional character vector of variables that were
 instrumented but returned unusable data. Reported separately, and used to
-compute \code{coverage_if_recovered} — the coverage the survey would have had
+compute \code{coverage_if_recovered} -- the coverage the survey would have had
 if that payload had worked. Quantifying the cost of an instrument failure
 in units of the species' evidence base is usually more informative than
 reporting the failure alone.}
@@ -45,12 +45,7 @@ inventing a new layer cannot increase that. A tool that let you raise your
 own coverage by adding layers would be measuring its own enthusiasm.
 }
 \examples{
-\dontrun{
-tol <- get_species_tolerances("ostrea_edulis")
-evidence_coverage(
-  tol,
-  observed         = c("depth", "slope", "substrate_hardness", "roughness"),
-  attempted_failed = c("current_velocity", "shear_stress")
-)
-}
+evidence_coverage(example_tolerances,
+                  observed = c("temperature", "salinity", "depth"),
+                  attempted_failed = "current_velocity")
 }

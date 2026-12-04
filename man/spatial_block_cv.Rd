@@ -75,21 +75,16 @@ with spatially clustered records.
 }
 
 \examples{
-\dontrun{
-records <- read.csv("nbn_ostrea_edulis.csv")
-result  <- predict_oyster(survey, "ostrea_edulis")
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+# Made-up presence/absence records at the survey points
+set.seed(1)
+records <- res[, c("lat", "lon")]
+records$presence <- rbinom(nrow(res), 1, pmin(0.95, res$suitability))
 
-# Standard validation
-std_val <- validate_against_records(result, records)
-std_val$auc  # may be optimistically high
-
-# Spatial block CV
-sp_cv <- spatial_block_cv(result, records, n_blocks = 5)
-sp_cv$mean_auc  # more honest estimate of transferability
-
-# Compare -- if sp_cv$mean_auc << std_val$auc, model is spatially
-# autocorrelated and transfers less well than initially apparent.
-}
+std <- validate_against_records(res, records, plot = FALSE, verbose = FALSE)
+cv  <- spatial_block_cv(res, records, n_blocks = 4, plot = FALSE,
+                        verbose = FALSE)
+c(standard = std$auc, block_cv = cv$mean_auc)
 }
 \references{
 Roberts et al. (2017) Ecography 40:913-929.

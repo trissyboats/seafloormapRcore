@@ -53,17 +53,12 @@ Spatial matching uses a grid cell tolerance of \code{cell_deg} decimal degrees
 \code{n_seasons_present}.
 }
 \examples{
-\dontrun{
-spring <- predict_oyster(survey_spring, "ostrea_edulis")
-summer <- predict_oyster(survey_summer, "ostrea_edulis")
-autumn <- predict_oyster(survey_autumn, "ostrea_edulis")
-
-composite <- composite_seasonal(
-  surveys = list(spring = spring, summer = summer, autumn = autumn),
-  method  = "min"
-)
-
-generate_report(composite, "composite_report.html",
-                title = "Year-round Suitability Assessment")
-}
+spring <- example_survey
+summer <- example_survey
+summer$temperature <- summer$temperature + 2
+r_spring <- predict_suitability(spring, example_tolerances, contours = FALSE)
+r_summer <- predict_suitability(summer, example_tolerances, contours = FALSE)
+comp <- composite_seasonal(list(spring = r_spring, summer = r_summer),
+                           method = "min", verbose = FALSE)
+head(comp)
 }

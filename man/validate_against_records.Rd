@@ -78,18 +78,10 @@ above 0.4 generally indicate useful predictive skill.
 }
 }
 \examples{
-\dontrun{
-# Load known flat oyster records (e.g. from NBN Atlas CSV export)
-records <- read.csv("nbn_ostrea_edulis.csv")
-
-# Run prediction on same area
-result <- predict_oyster(survey, "ostrea_edulis")
-
-# Validate
-val <- validate_against_records(result, records,
-                                 presence_col = "presence")
-val$auc           # overall discrimination power
-val$tss           # skill score
-val$roc_df        # data for custom ggplot
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+# Made-up presence/absence records at survey points
+records <- res[seq(1, 64, by = 4), c("lat", "lon")]
+records$presence <- as.integer(res$suitability[seq(1, 64, by = 4)] > 0.75)
+val <- validate_against_records(res, records, plot = FALSE, verbose = FALSE)
+val$auc
 }

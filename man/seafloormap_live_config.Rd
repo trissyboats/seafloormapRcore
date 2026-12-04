@@ -45,14 +45,14 @@ and fall back to manual data rather than aborting.
 }
 
 \examples{
-\dontrun{
-# Use your own free Copernicus Marine account. Keep the login out of
+seafloormap_live_config(show_config = TRUE)
+
+# Needs your own free Copernicus Marine account. Keep the login out of
 # scripts: put CMEMS_USERNAME and CMEMS_PASSWORD in ~/.Renviron.
+\dontrun{
 seafloormap_live_config(
   cmems_user     = Sys.getenv("CMEMS_USERNAME"),
   cmems_password = Sys.getenv("CMEMS_PASSWORD")
 )
-# Then use fetch_live = TRUE in any supporting function
-score_hab_risk(result, species = "ostrea_edulis", fetch_live = TRUE)
 }
 }

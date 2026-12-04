@@ -146,17 +146,8 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' adult_result     <- predict_oyster(survey, "ostrea_edulis")
-#' settlement_result <- score_settlement(survey, "ostrea_edulis")
-#'
-#' # Identify cells suitable for both adult survival AND natural recruitment
-#' combined <- merge(adult_result, settlement_result[, c("lat","lon",
-#'               "settlement_suitability","settlement_class")],
-#'               by = c("lat","lon"))
-#' combined$dual_suitable <- combined$suitability >= 0.6 &
-#'                           combined$settlement_suitability >= 0.6
-#' }
+#' set <- score_settlement(example_survey, species = "ostrea_edulis", verbose = FALSE)
+#' table(set$settlement_class)
 score_settlement <- function(survey, species = "ostrea_edulis", verbose = TRUE) {
 
   species <- tolower(species)
@@ -173,6 +164,12 @@ score_settlement <- function(survey, species = "ostrea_edulis", verbose = TRUE) 
 
   if (verbose)
     cli::cli_h2("Settlement Scoring: {tol$latin_name}")
+
+  # A raw survey has no `excluded` column yet, and score_locations() needs
+  # one: apply the settlement exclusion limits first. Input that has already
+  # been through predict_suitability() keeps its existing `excluded` column,
+  # as before.
+  if (!"excluded" %in% names(survey)) survey <- check_exclusions(survey, tol)
 
   scored <- score_locations(survey, tol, verbose = verbose)
 

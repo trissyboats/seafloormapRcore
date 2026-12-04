@@ -68,18 +68,9 @@ a warning is issued).
 }
 }
 \examples{
-\dontrun{
-# Fetch column in result
-result$fetch_km <- c(2.5, 8.0, 25.0, 45.0)
-result <- score_wave_exposure(result, fetch_col = "fetch_km")
-
-# Uniform fetch for a sheltered sea loch
-result <- score_wave_exposure(result, fetch_km = 3.5)
-
-# Measured wave height column
-result <- score_wave_exposure(result, wave_height_col = "hs_m")
-
-# Depth proxy only (coarse)
-result <- score_wave_exposure(result)
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+res <- score_wave_exposure(res, fetch_km = 3.5, verbose = FALSE)
+# A fetch column per site
+res$fetch_km <- seq(2, 40, length.out = nrow(res))
+res <- score_wave_exposure(res, fetch_col = "fetch_km", verbose = FALSE)
 }

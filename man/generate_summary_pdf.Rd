@@ -2,7 +2,7 @@
 % Please edit documentation in R/summary_pdf.R
 \name{generate_summary_pdf}
 \alias{generate_summary_pdf}
-\title{Generate a compact printable PDF summary of oystermapR results}
+\title{Generate a compact printable PDF summary of suitability results}
 \usage{
 generate_summary_pdf(
   result,
@@ -20,8 +20,9 @@ generate_summary_pdf(
 \item{output}{Character. Output \code{.pdf} file path.
 Default \code{"oyster_summary.pdf"}.}
 
-\item{species}{Character. Species key used in \code{oystermapR::predict_oyster()}.
-Default \code{"ostrea_edulis"}.}
+\item{species}{Character species key, looked up in an attached species
+package (default \code{"ostrea_edulis"}), or a tolerance list such as
+\link{example_tolerances}.}
 
 \item{title}{Character. Report title shown in the header.
 Default \code{"Oyster Suitability Summary"}.}
@@ -47,10 +48,11 @@ The PDF is designed for printing and contains four pages:
 }
 }
 \examples{
-\dontrun{
-result <- predict_oyster(survey_df, "ostrea_edulis")
-generate_summary_pdf(result, "kames_bay_summary.pdf",
-                     title  = "Kames Bay -- Spring Survey",
-                     author = "T. Tucker")
+if (requireNamespace("ggplot2", quietly = TRUE)) {
+  res <- predict_suitability(example_survey, example_tolerances,
+                             contours = FALSE)
+  generate_summary_pdf(res, file.path(tempdir(), "summary.pdf"),
+                       species = example_tolerances, open = FALSE,
+                       verbose = FALSE)
 }
 }

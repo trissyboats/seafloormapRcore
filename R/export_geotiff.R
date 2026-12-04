@@ -45,18 +45,9 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster("survey.csv", "ostrea_edulis")
-#'
-#' # Standard export -- smooth heatmap with auto radius and contours
-#' export_geotiff(result, "oyster_heatmap.tif")
-#'
-#' # Finer resolution for a small harbour survey
-#' export_geotiff(result, "oyster_heatmap.tif", resolution = 0.0001)
-#'
-#' # Override IDW radius explicitly (e.g. sparse transect data)
-#' export_geotiff(result, "oyster_heatmap.tif", idw_max_dist = 0.005)
-#' }
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' tif <- file.path(tempdir(), "suitability.tif")
+#' export_geotiff(res, tif, resolution = 0.001, contours = FALSE)
 export_geotiff <- function(df,
                            path,
                            resolution   = 0.0002,
@@ -327,10 +318,10 @@ export_geotiff <- function(df,
 #' @return The `.gpkg` file path (invisibly).
 #' @export
 #' @examples
-#' \dontrun{
-#' export_geotiff(result, "oyster_heatmap.tif")
-#' export_contours("oyster_heatmap.tif")
-#' }
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' tif <- file.path(tempdir(), "suitability.tif")
+#' export_geotiff(res, tif, resolution = 0.001, contours = FALSE)
+#' export_contours(tif, interval = 0.2)
 export_contours <- function(tif_path,
                             interval  = 0.1,
                             gpkg_path = NULL) {

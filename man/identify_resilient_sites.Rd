@@ -24,9 +24,8 @@ at least \code{min_class} suitability across all projected scenarios. These are
 the most robust sites for long-term restoration or aquaculture investment.
 }
 \examples{
-\dontrun{
-proj      <- project_suitability(result, tol)
-resilient <- identify_resilient_sites(proj, result, min_class = "Moderate")
-nrow(resilient)  # sites that stay Moderate+ even under RCP8.5
-}
+res  <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+proj <- project_suitability(res, example_tolerances, verbose = FALSE)
+resilient <- identify_resilient_sites(proj, res, min_class = "Moderate")
+nrow(resilient)
 }

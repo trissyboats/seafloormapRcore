@@ -55,8 +55,12 @@ differences between neighbouring grid cells (Horn 1981 method).
 }
 }
 \examples{
-\dontrun{
-bathy <- read_soundings_xyz("kames_bay_soundings.xyz")
-survey <- merge_sensor_data(adcp = adcp_data, bathy = bathy)
-}
+f <- file.path(tempdir(), "soundings.xyz")
+xyz <- data.frame(lon = rep(example_survey$lon, 3) + rnorm(192, 0, 1e-5),
+                  lat = rep(example_survey$lat, 3) + rnorm(192, 0, 1e-5),
+                  depth = rep(example_survey$depth, 3))
+writeLines("# lon lat depth", f)
+write.table(xyz, f, row.names = FALSE, col.names = FALSE, append = TRUE)
+bathy <- read_soundings_xyz(f, min_soundings = 1, verbose = FALSE)
+head(bathy)
 }

@@ -56,18 +56,7 @@ using a fast union-find (disjoint set) algorithm -- no external graph
 packages required.
 }
 \examples{
-\dontrun{
-result <- predict_oyster(survey, "ostrea_edulis")
-result <- analyse_connectivity(result, gap_m = 500)
-
-# Large well-connected patches are the best restoration targets
-good_patches <- subset(result,
-  connectivity_class == "large" & suitability_class == "High")
-
-# Count patches
-table(result$connectivity_class)
-
-# Visualise -- patch_id maps to distinct colours in QGIS
-export_geotiff(result, "connectivity.tif")
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+res <- analyse_connectivity(res, min_suitability = 0.6, gap_m = 400)
+table(res$connectivity_class)
 }

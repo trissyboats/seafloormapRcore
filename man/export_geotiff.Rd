@@ -72,16 +72,7 @@ The output GeoTIFF contains three bands:
 }
 }
 \examples{
-\dontrun{
-result <- predict_oyster("survey.csv", "ostrea_edulis")
-
-# Standard export -- smooth heatmap with auto radius and contours
-export_geotiff(result, "oyster_heatmap.tif")
-
-# Finer resolution for a small harbour survey
-export_geotiff(result, "oyster_heatmap.tif", resolution = 0.0001)
-
-# Override IDW radius explicitly (e.g. sparse transect data)
-export_geotiff(result, "oyster_heatmap.tif", idw_max_dist = 0.005)
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+tif <- file.path(tempdir(), "suitability.tif")
+export_geotiff(res, tif, resolution = 0.001, contours = FALSE)
 }

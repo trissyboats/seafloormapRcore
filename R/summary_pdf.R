@@ -8,7 +8,7 @@ utils::globalVariables(c(
   "suitability", "suitability_class", "lon", "lat"
 ))
 
-#' Generate a compact printable PDF summary of oystermapR results
+#' Generate a compact printable PDF summary of suitability results
 #'
 #' @description
 #' Produces a self-contained multi-page A4 PDF directly from the output of
@@ -23,8 +23,9 @@ utils::globalVariables(c(
 #' @param result A dataframe returned by `oystermapR::predict_oyster()`.
 #' @param output Character. Output `.pdf` file path.
 #'   Default `"oyster_summary.pdf"`.
-#' @param species Character. Species key used in `oystermapR::predict_oyster()`.
-#'   Default `"ostrea_edulis"`.
+#' @param species Character species key, looked up in an attached species
+#'   package (default `"ostrea_edulis"`), or a tolerance list such as
+#'   [example_tolerances].
 #' @param title Character. Report title shown in the header.
 #'   Default `"Oyster Suitability Summary"`.
 #' @param author Character. Author name (optional, shown in header).
@@ -35,11 +36,12 @@ utils::globalVariables(c(
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster(survey_df, "ostrea_edulis")
-#' generate_summary_pdf(result, "kames_bay_summary.pdf",
-#'                      title  = "Kames Bay -- Spring Survey",
-#'                      author = "T. Tucker")
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
+#'   res <- predict_suitability(example_survey, example_tolerances,
+#'                              contours = FALSE)
+#'   generate_summary_pdf(res, file.path(tempdir(), "summary.pdf"),
+#'                        species = example_tolerances, open = FALSE,
+#'                        verbose = FALSE)
 #' }
 generate_summary_pdf <- function(result,
                                   output  = "oyster_summary.pdf",
@@ -57,7 +59,7 @@ generate_summary_pdf <- function(result,
     ))
 
   # -- Tolerances -----------------------------------------------------------
-  tol <- .lookup_species_tolerances(species)
+  tol <- if (is.list(species)) species else .lookup_species_tolerances(species)
 
   # -- Guard columns --------------------------------------------------------
   if (!"excluded" %in% names(result)) result$excluded <- FALSE
@@ -120,10 +122,10 @@ generate_summary_pdf <- function(result,
   grid::grid.text(title, x = 0.04, y = 0.970, just = "left",
                   gp = grid::gpar(fontsize = 15, fontface = "bold", col = "white"))
 
-  author_str <- if (nchar(trimws(author)) > 0) paste0("  \u00b7  ", author) else ""
+  author_str <- if (nchar(trimws(author)) > 0) paste0("  |  ", author) else ""
   grid::grid.text(
-    paste0(tol$latin_name, "  \u2014  ", tol$common_name, author_str,
-           "  \u00b7  ", format(Sys.Date(), "%d %B %Y")),
+    paste0(tol$latin_name, "  -  ", tol$common_name, author_str,
+           "  |  ", format(Sys.Date(), "%d %B %Y")),
     x = 0.04, y = 0.928, just = "left",
     gp = grid::gpar(fontsize = 8.5, col = "#6c7a89"))
 
@@ -137,9 +139,9 @@ generate_summary_pdf <- function(result,
                "Excluded (hard limits)",
                "Scored locations",
                "Mean suitability (scored)",
-               paste0("High (\u2265 0.70)"),
-               "Moderate (0.45\u20130.70)",
-               "Low (0.20\u20130.45)",
+               paste0("High (>= 0.70)"),
+               "Moderate (0.45-0.70)",
+               "Low (0.20-0.45)",
                "Very Low (< 0.20)"),
     Value  = as.character(c(n_total, n_excl, n_scored, mean_s,
                              n_high, n_mod, n_low, n_vlow)),
@@ -206,10 +208,10 @@ generate_summary_pdf <- function(result,
   grid::grid.rect(x = 0.5, y = 0.018, width = 1, height = 0.036,
                   gp = grid::gpar(fill = "#2c3e50", col = NA))
   grid::grid.text(
-    paste0("oystermapR ", utils::packageVersion("oystermapR"),
-           "  \u00b7  ", tol$latin_name,
-           "  \u00b7  Data quality: ", tol$data_quality,
-           "  \u00b7  Page 1 of 4"),
+    paste0("seafloormapRcore ", utils::packageVersion("seafloormapRcore"),
+           "  |  ", tol$latin_name,
+           "  |  Data quality: ", tol$data_quality,
+           "  |  Page 1 of 4"),
     x = 0.5, y = 0.018,
     gp = grid::gpar(fontsize = 7, col = grDevices::rgb(1, 1, 1, 0.7)))
 
@@ -271,14 +273,14 @@ generate_summary_pdf <- function(result,
       } +
       ggplot2::coord_fixed(ratio = aspect) +
       ggplot2::labs(
-        title    = paste0(tol$common_name, " \u2014 Suitability Heatmap"),
-        subtitle = paste0(n_pts, " scored locations  \u00b7  ",
+        title    = paste0(tol$common_name, " - Suitability Heatmap"),
+        subtitle = paste0(n_pts, " scored locations  |  ",
                           format(Sys.Date(), "%d %B %Y"),
-                          "  \u00b7  Colour = mean suitability per grid cell"),
-        x = "Longitude (\u00b0E)",
-        y = "Latitude (\u00b0N)",
+                          "  |  Colour = mean suitability per grid cell"),
+        x = "Longitude (degrees E)",
+        y = "Latitude (degrees N)",
         caption = paste0("Species: ", tol$latin_name,
-                         "  \u00b7  oystermapR ", utils::packageVersion("oystermapR"))
+                         "  |  seafloormapRcore ", utils::packageVersion("seafloormapRcore"))
       ) +
       ggplot2::theme_minimal(base_size = 10) +
       ggplot2::theme(
@@ -343,11 +345,11 @@ generate_summary_pdf <- function(result,
                                   breaks = c(0, 0.2, 0.45, 0.7, 1.0)) +
       ggplot2::labs(
         title    = "Per-Variable Mean Scores",
-        subtitle = "Non-excluded locations only  \u00b7  dashed lines = class thresholds",
-        x        = "Mean Score (0 \u2013 1)",
+        subtitle = "Non-excluded locations only  |  dashed lines = class thresholds",
+        x        = "Mean Score (0-1)",
         y        = NULL,
         caption  = paste0("Species: ", tol$latin_name,
-                           "  \u00b7  oystermapR ", utils::packageVersion("oystermapR"))
+                           "  |  seafloormapRcore ", utils::packageVersion("seafloormapRcore"))
       ) +
       ggplot2::theme_minimal(base_size = 10) +
       ggplot2::theme(
@@ -429,7 +431,7 @@ generate_summary_pdf <- function(result,
         x       = "Locations",
         y       = NULL,
         caption = paste0("Species: ", tol$latin_name,
-                          "  \u00b7  oystermapR ", utils::packageVersion("oystermapR"))
+                          "  |  seafloormapRcore ", utils::packageVersion("seafloormapRcore"))
       ) +
       ggplot2::theme_minimal(base_size = 10) +
       ggplot2::theme(

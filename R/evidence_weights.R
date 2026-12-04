@@ -73,7 +73,7 @@
 #'   warning.
 #' @param attempted_failed Optional character vector of variables that were
 #'   instrumented but returned unusable data. Reported separately, and used to
-#'   compute `coverage_if_recovered` — the coverage the survey would have had
+#'   compute `coverage_if_recovered` -- the coverage the survey would have had
 #'   if that payload had worked. Quantifying the cost of an instrument failure
 #'   in units of the species' evidence base is usually more informative than
 #'   reporting the failure alone.
@@ -84,14 +84,9 @@
 #'   giving rank, prior and status for every variable in the spec.
 #'
 #' @examples
-#' \dontrun{
-#' tol <- get_species_tolerances("ostrea_edulis")
-#' evidence_coverage(
-#'   tol,
-#'   observed         = c("depth", "slope", "substrate_hardness", "roughness"),
-#'   attempted_failed = c("current_velocity", "shear_stress")
-#' )
-#' }
+#' evidence_coverage(example_tolerances,
+#'                   observed = c("temperature", "salinity", "depth"),
+#'                   attempted_failed = "current_velocity")
 #' @export
 evidence_coverage <- function(tolerances,
                               observed,
@@ -187,8 +182,8 @@ print.evidence_coverage <- function(x, ...) {
 #' @description
 #' Reliability is put on one scale for every layer: the correlation between
 #' two independent estimates of the same quantity. Where a survey has repeat
-#' coverage, that is measured directly — line against line, pass against
-#' pass — and this function is how it is computed.
+#' coverage, that is measured directly -- line against line, pass against
+#' pass -- and this function is how it is computed.
 #'
 #' @param x1,x2 Numeric vectors of equal length: two independent estimates of
 #'   the same quantity at the same locations. Pairs where either is `NA` are
@@ -196,7 +191,7 @@ print.evidence_coverage <- function(x, ...) {
 #' @param method Correlation method passed to [stats::cor()].
 #' @param min_n Minimum number of complete pairs required. Below this the
 #'   result is `NA`, which zeroes the layer's weight in
-#'   [evidence_weights()] — a layer with too few overlapping observations to
+#'   [evidence_weights()] -- a layer with too few overlapping observations to
 #'   test has not earned any influence.
 #' @param conf_level Confidence level for the returned interval.
 #'
@@ -265,7 +260,7 @@ reliability_from_replicates <- function(x1, x2,
 #' `derive` handles quantities computed *from* the noisy layer rather than
 #' measured directly. Slope, curvature and bathymetric position index all
 #' inherit their error from the depth surface, and perturbing depth before
-#' deriving them propagates it correctly — whereas perturbing the derived
+#' deriving them propagates it correctly -- whereas perturbing the derived
 #' layer directly would not.
 #'
 #' @param x Numeric vector (or matrix, for `derive` functions that need
@@ -353,7 +348,7 @@ reliability_from_perturbation <- function(x, sigma,
 #' A layer with no measured reliability receives **no weight**. That is the
 #' rule that keeps the method honest: nothing enters the score on the strength
 #' of an argument alone, however good the argument. It is also why every
-#' candidate layer can be offered at once — the ones that do not reproduce
+#' candidate layer can be offered at once -- the ones that do not reproduce
 #' demote themselves, so inclusion costs nothing.
 #'
 #' @param scores A data frame of per-location scores on \[0, 1\], one column
@@ -382,8 +377,8 @@ reliability_from_perturbation <- function(x, sigma,
 #' of its raw values. A variable whose every observation lands in the optimal
 #' band scores 1.0 everywhere: it has spread 0 and takes weight 0, however
 #' important the species finds it and however precisely it was measured. This
-#' is the intended behaviour — such a variable carries no information about
-#' *where within this survey* conditions differ — and it is why the method
+#' is the intended behaviour -- such a variable carries no information about
+#' *where within this survey* conditions differ -- and it is why the method
 #' reports coverage separately. A zero weight means "did not discriminate
 #' here", never "does not matter".
 #'
@@ -545,12 +540,12 @@ print.evidence_weights <- function(x, ...) {
 #' @description
 #' Per-location confidence **within the observed layers**, kept deliberately
 #' separate from coverage. Multiplying the two would drive every location below
-#' any usable class threshold on a low-coverage survey — technically honest,
+#' any usable class threshold on a low-coverage survey -- technically honest,
 #' useless as a product. So coverage is reported once, loudly, at survey level,
 #' and this carries the location-to-location variation.
 #'
 #' @param components A named list of numeric vectors on \[0, 1\], each a
-#'   confidence component — for example how a class was derived (a fitted
+#'   confidence component -- for example how a class was derived (a fitted
 #'   physical model, a cluster assignment, an ordinal bin) or whether a
 #'   location had an independent second observation.
 #' @param weights Numeric vector of component weights, recycled by name if
@@ -608,7 +603,7 @@ confidence_score <- function(components, weights) {
 #' @param reliability Named numeric vector of measured reliability per layer.
 #' @param confidence Optional numeric vector of per-location confidence, e.g.
 #'   from [confidence_score()]. Locations below `confidence_floor` are
-#'   classified `"Insufficient data"` rather than given a class — an
+#'   classified `"Insufficient data"` rather than given a class -- an
 #'   uncertain location should not be handed a label it cannot support. The
 #'   continuous score is still returned for every location.
 #' @param confidence_floor Numeric. Default 0.5.
@@ -618,7 +613,7 @@ confidence_score <- function(components, weights) {
 #'   `assigned`, typically). Must have `nrow(df)` rows.
 #' @param observed Optional character vector of tolerance-spec variables the
 #'   survey observed, for coverage. Defaults to the published layers found in
-#'   `df`, which is right only if every observed variable was also scorable —
+#'   `df`, which is right only if every observed variable was also scorable --
 #'   pass it explicitly when a variable was measured but could not be scored.
 #' @param attempted_failed Passed to [evidence_coverage()].
 #'

@@ -99,18 +99,11 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # With current velocity and substrate type columns
-#' result <- score_sediment_stability(result, current_col="current_ms", substrate_col="substrate")
-#'
-#' # After score_wave_exposure() -- wave_hs_m column already present
-#' result <- score_wave_exposure(result, fetch_km=15)
-#' result <- score_sediment_stability(result)
-#'
-#' # With measured grain size
-#' result$d50_mm <- c(0.25, 2.5, 15.0, 0.08)
-#' result <- score_sediment_stability(result)
-#' }
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' res <- score_wave_exposure(res, fetch_km = 10, verbose = FALSE)
+#' res <- score_sediment_stability(res, current_col = "current_velocity",
+#'                                 depth_col = "depth", verbose = FALSE)
+#' table(res$sediment_stability_class)
 score_sediment_stability <- function(result,
                                       current_col   = "current_ms",
                                       wave_hs_col   = "wave_hs_m",

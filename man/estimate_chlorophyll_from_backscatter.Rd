@@ -82,16 +82,9 @@ df   <- estimate_chlorophyll_from_backscatter(
 }
 
 \examples{
-\dontrun{
-# Default calibration (300 kHz Nortek Signature)
-adcp <- read_nortek_adcp("survey.csv")
-adcp <- estimate_chlorophyll_from_backscatter(
-          adcp, backscatter_col = "amp_mean_dB",
-          frequency_khz = 300)
-
-# Custom calibration from water samples
-adcp <- estimate_chlorophyll_from_backscatter(
-          adcp, "amp_mean_dB", frequency_khz = 300,
-          calibration = c(a = 0.041, b = -0.52))
-}
+s <- example_survey
+s$amp_mean_dB <- seq(60, 80, length.out = nrow(s))
+s <- estimate_chlorophyll_from_backscatter(s, "amp_mean_dB",
+                                           frequency_khz = 300, verbose = FALSE)
+summary(s$chlorophyll)
 }

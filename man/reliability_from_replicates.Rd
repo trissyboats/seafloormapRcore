@@ -21,7 +21,7 @@ dropped.}
 
 \item{min_n}{Minimum number of complete pairs required. Below this the
 result is \code{NA}, which zeroes the layer's weight in
-\code{\link[=evidence_weights]{evidence_weights()}} — a layer with too few overlapping observations to
+\code{\link[=evidence_weights]{evidence_weights()}} -- a layer with too few overlapping observations to
 test has not earned any influence.}
 
 \item{conf_level}{Confidence level for the returned interval.}
@@ -36,8 +36,8 @@ be a second judgement call.
 \description{
 Reliability is put on one scale for every layer: the correlation between
 two independent estimates of the same quantity. Where a survey has repeat
-coverage, that is measured directly — line against line, pass against
-pass — and this function is how it is computed.
+coverage, that is measured directly -- line against line, pass against
+pass -- and this function is how it is computed.
 }
 \examples{
 set.seed(1)

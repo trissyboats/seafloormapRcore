@@ -78,18 +78,15 @@
 #' Zurell et al. (2020) Ecography 43:1261-1277.
 #'
 #' @examples
-#' \dontrun{
-#' records <- read.csv("nbn_ostrea_edulis.csv")
-#' result  <- predict_oyster(survey, "ostrea_edulis")
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' # Made-up presence/absence records at the survey points
+#' set.seed(1)
+#' records <- res[, c("lat", "lon")]
+#' records$presence <- rbinom(nrow(res), 1, pmin(0.95, res$suitability))
 #'
-#' imp <- permutation_importance(result, records, n_permutations = 100)
-#' print(imp)
-#' # Variable        Importance  Rank
-#' # temperature     0.183       1
-#' # salinity        0.091       2
-#' # depth           0.045       3
-#' # ...
-#' }
+#' imp <- permutation_importance(res, records, n_permutations = 10,
+#'                               verbose = FALSE)
+#' imp
 permutation_importance <- function(predicted,
                                     records,
                                     presence_col     = "presence",
@@ -280,8 +277,9 @@ permutation_importance <- function(predicted,
 #'
 #' @param predicted Dataframe from `oystermapR::predict_oyster()` containing `lat`, `lon`,
 #'   `suitability`, and per-variable score/weight columns.
-#' @param species Character. Species key (e.g. `"ostrea_edulis"`). Used to
-#'   retrieve tolerance parameters for the scoring function.
+#' @param species Character species key (e.g. `"ostrea_edulis"`), looked up
+#'   in an attached species package, or a tolerance list such as
+#'   [example_tolerances].
 #' @param variable Character. Name of the focal variable to vary (e.g.
 #'   `"temperature"`, `"salinity"`, `"depth"`).
 #' @param n_steps Integer. Number of evenly spaced values across the variable's
@@ -306,27 +304,11 @@ permutation_importance <- function(predicted,
 #' Zurell et al. (2020) Ecography 43:1261-1277.
 #'
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#'
-#' # Temperature response curve
-#' temp_pd <- sensitivity_analysis(result, "ostrea_edulis", "temperature")
-#' plot(temp_pd$x, temp_pd$suitability, type="l",
-#'      xlab="Temperature (degrees C)", ylab="Suitability",
-#'      main="Partial dependence: temperature")
-#'
-#' # Salinity response (summer)
-#' sal_pd <- sensitivity_analysis(result, "ostrea_edulis", "salinity",
-#'                                season = "summer")
-#'
-#' # ggplot2 version
-#' library(ggplot2)
-#' ggplot(temp_pd, aes(x, suitability)) +
-#'   geom_line(colour="steelblue", linewidth=1.2) +
-#'   geom_ribbon(aes(ymin=0, ymax=suitability), alpha=0.2, fill="steelblue") +
-#'   labs(x="Temperature (degrees C)", y="Suitability \[0-1\]") +
-#'   theme_minimal()
-#' }
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' pd  <- sensitivity_analysis(res, example_tolerances, "temperature",
+#'                             verbose = FALSE)
+#' plot(pd$x, pd$suitability, type = "l", xlab = "Temperature (degrees C)",
+#'      ylab = "Suitability")
 sensitivity_analysis <- function(predicted,
                                   species,
                                   variable,
@@ -336,6 +318,12 @@ sensitivity_analysis <- function(predicted,
                                   verbose    = TRUE) {
 
   # \u2500\u2500 Validate species argument \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  # A tolerance list (for example example_tolerances) is used as given.
+  tol_in <- NULL
+  if (is.list(species)) {
+    tol_in  <- species
+    species <- .resolve_species(species)$key
+  }
   if (!is.character(species) || length(species) != 1L) {
     cli::cli_abort(c(
       "{.arg species} must be a single character string (e.g. {.val ostrea_edulis}).",
@@ -345,7 +333,7 @@ sensitivity_analysis <- function(predicted,
   }
 
   # \u2500\u2500 Load species tolerances (with Bayesian updates) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-  tols <- .lookup_species_tolerances(species)
+  tols <- tol_in %||% .lookup_species_tolerances(species)
   tols <- .apply_bayesian_update(tols, species)
 
   if (!variable %in% names(tols$scored))
@@ -383,8 +371,18 @@ sensitivity_analysis <- function(predicted,
       cands   <- c(v, tolower(v))
       col_hit <- names(predicted)[col_lwr %in% cands]
       if (length(col_hit) > 0 && v != variable) {
-        vals <- as.numeric(predicted[[col_hit[1]]])
-        bg_row[[v]] <- median(vals, na.rm = TRUE)
+        if (identical(tols$scored[[v]]$type, "categorical")) {
+          # Categorical variables: the most common category. Taking a
+          # numeric median turned them into NA, which dropped them from
+          # the background row.
+          vals <- as.character(predicted[[col_hit[1]]])
+          vals <- vals[!is.na(vals) & nzchar(vals)]
+          if (length(vals) > 0)
+            bg_row[[v]] <- names(which.max(table(vals)))
+        } else {
+          vals <- as.numeric(predicted[[col_hit[1]]])
+          bg_row[[v]] <- median(vals, na.rm = TRUE)
+        }
       }
     }
   } else {

@@ -22,9 +22,7 @@ after any \code{\link[=update_species_tolerances]{update_species_tolerances()}} 
 returns the built-in prior parameters unchanged.
 }
 \examples{
-\dontrun{
-# After calling update_species_tolerances()
-post <- get_tolerance_posteriors("ostrea_edulis")
-post$temperature  # updated optimal_min, optimal_max with CIs
-}
+# Returns NULL until update_species_tolerances() has been run for the
+# species; see that function's examples.
+get_tolerance_posteriors("exemplum_exemplum")
 }

@@ -82,12 +82,13 @@ aggregate extraction areas (all sites within the polygon receive score 1.0).
 }
 
 \examples{
-\dontrun{
-# Manual ICES VMS data (downloaded from ICES data portal)
-vms <- read.csv("ices_vms_sar_2022.csv")  # columns: lat, lon, sar, gear_type
-result <- score_anthropogenic_disturbance(result, trawling_data = vms)
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+vms <- data.frame(lat = c(56.41, 56.415), lon = c(-5.48, -5.47),
+                  sar = c(0.5, 2.0), gear_type = "otter trawl")
+res <- score_anthropogenic_disturbance(res, trawling_data = vms, verbose = FALSE)
 
-# Live ICES VMS fetch
-result <- score_anthropogenic_disturbance(result, fetch_live = TRUE)
+# Needs internet access (ICES VMS service):
+\dontrun{
+res <- score_anthropogenic_disturbance(res, fetch_live = TRUE)
 }
 }

@@ -130,35 +130,29 @@ official tide predictions or gauge observations with
 give \code{NA}.
 }
 \examples{
-\dontrun{
-# Minimal survey dataframe near Oban, Scotland
+# Survey points near Oban, Scotland
 df <- data.frame(
   lat   = c(56.41, 56.42, 56.43),
   lon   = c(-5.47, -5.47, -5.46),
   depth = c(5.5, 12.0, 8.3),
   date  = as.POSIXct("2024-06-15 10:30:00", tz = "UTC")
 )
-# Automatic correction: finds the nearest gauge (Tobermory, about 43 km),
-# predicts tidal heights
+# Finds the nearest built-in gauge and predicts the tidal height
 df_corrected <- auto_tidal_correct(df, datetime_col = "date")
 df_corrected[, c("depth", "tidal_height_pred_m")]
-
-# Tighten the distance threshold (only trust ports within 40 km)
-df_corrected2 <- auto_tidal_correct(df, datetime_col = "date",
-                                    max_port_dist_km = 40)
 
 # Your own station. These numbers are placeholders showing the structure:
 # replace them with published constants for your site.
 my_station <- list(
-  name = "My station", lat = 22.3, lon = 39.1, Z0 = 0.5,
+  name = "My station", lat = 56.42, lon = -5.47, Z0 = 2.4,
   constituents = data.frame(
     name      = c("M2", "S2", "K1", "O1"),
-    amplitude = c(0.10, 0.03, 0.03, 0.02),
-    phase     = c(100, 130, 150, 140)
+    amplitude = c(1.20, 0.45, 0.08, 0.07),
+    phase     = c(110, 150, 190, 40)
   )
 )
-df_corrected3 <- auto_tidal_correct(df, port_override = my_station)
-}
+df_corrected2 <- auto_tidal_correct(df, datetime_col = "date",
+                                    port_override = my_station)
 }
 \seealso{
 \code{\link[=correct_to_chart_datum]{correct_to_chart_datum()}} for manual correction,

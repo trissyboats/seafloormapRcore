@@ -93,8 +93,10 @@
 #'   `lat`, `lon`, a presence/absence column (1 = present, 0 = absent), and
 #'   columns matching the environmental variables to update (e.g.
 #'   `temperature`, `salinity`, `depth`).
-#' @param species Character. Species key (e.g. `"ostrea_edulis"`). See
-#'   `list_species()`.
+#' @param species Character species key (e.g. `"ostrea_edulis"`), looked up
+#'   in an attached species package, or a tolerance list such as
+#'   [example_tolerances]. A list's update is stored under a key made from its
+#'   Latin name (`"exemplum_exemplum"` for the example).
 #' @param update_vars Character vector. Variables to update parameters for.
 #'   Defaults to all numeric scored variables present in `records`.
 #' @param presence_col Character. Name of presence/absence column (default
@@ -137,32 +139,19 @@
 #'   [save_tolerance_update()], [load_tolerance_update()]
 #'
 #' @examples
-#' \dontrun{
-#' # Field records with presence/absence + environmental measurements
-#' records <- data.frame(
-#'   lat      = c(51.5, 51.6, 51.7, 51.8, 51.4),
-#'   lon      = c(-4.1, -4.2, -4.0, -4.3, -4.0),
-#'   presence = c(1, 1, 0, 0, 1),
-#'   temperature = c(16.2, 17.1, 12.3, 11.0, 15.8),
-#'   salinity    = c(32, 33, 31, 30, 34),
-#'   depth       = c(5, 8, 15, 20, 3)
-#' )
-#'
-#' fit <- update_species_tolerances(
-#'   records = records,
-#'   species = "ostrea_edulis",
-#'   update_vars = c("temperature", "salinity", "depth")
-#' )
-#'
-#' # See updated parameters
-#' get_tolerance_posteriors("ostrea_edulis")
-#'
-#' # Re-run predict_oyster -- it will automatically use updated parameters
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#'
-#' # Save to disk for next session
-#' save_tolerance_update("ostrea_edulis")
-#' }
+#' # Made-up presence/absence records with environmental values
+#' set.seed(1)
+#' records <- example_survey[, c("lat", "lon", "temperature", "salinity")]
+#' records$presence <- rbinom(nrow(records), 1,
+#'                             plogis(2 - abs(records$temperature - 15)))
+#' fit <- update_species_tolerances(records, example_tolerances,
+#'                                  update_vars = "temperature", verbose = FALSE)
+#' post <- get_tolerance_posteriors("exemplum_exemplum", var = "temperature")
+#' str(post)
+#' save_tolerance_update("exemplum_exemplum", path = tempdir(), verbose = FALSE)
+#' reset_tolerance_update("exemplum_exemplum")
+#' load_tolerance_update("exemplum_exemplum", path = tempdir())
+#' reset_tolerance_update("all")
 update_species_tolerances <- function(records,
                                        species,
                                        update_vars       = NULL,
@@ -176,8 +165,14 @@ update_species_tolerances <- function(records,
 
   method <- match.arg(method)
 
+  # `species` may be a key or a tolerance list (for example
+  # example_tolerances); a list is cached under a key made from its Latin name.
+  sp_in   <- .resolve_species(species)
+  species <- sp_in$key
+
   # \u2500\u2500 Load species tolerances (from cache if already updated) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
   tols <- .get_cached_tolerances(species)
+  if (is.null(tols)) tols <- sp_in$tol
   if (is.null(tols)) {
     tols <- tryCatch(
       .lookup_species_tolerances(species),
@@ -603,11 +598,9 @@ update_species_tolerances <- function(records,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # After calling update_species_tolerances()
-#' post <- get_tolerance_posteriors("ostrea_edulis")
-#' post$temperature  # updated optimal_min, optimal_max with CIs
-#' }
+#' # Returns NULL until update_species_tolerances() has been run for the
+#' # species; see that function's examples.
+#' get_tolerance_posteriors("exemplum_exemplum")
 get_tolerance_posteriors <- function(species, var = NULL) {
   cached <- .get_cached_tolerances(species)
   if (is.null(cached)) return(NULL)
@@ -632,10 +625,7 @@ get_tolerance_posteriors <- function(species, var = NULL) {
 #' @return Invisibly NULL.
 #' @export
 #' @examples
-#' \dontrun{
-#' reset_tolerance_update("ostrea_edulis")
 #' reset_tolerance_update("all")
-#' }
 reset_tolerance_update <- function(species = "all", verbose = TRUE) {
   if (species == "all") {
     n <- length(.seafloormap_env$posterior_cache)
@@ -668,10 +658,9 @@ reset_tolerance_update <- function(species = "all", verbose = TRUE) {
 #' @return Invisibly: path(s) to saved file(s).
 #' @export
 #' @examples
-#' \dontrun{
-#' save_tolerance_update("ostrea_edulis")
-#' save_tolerance_update("all", path = "data/bayes_updates/")
-#' }
+#' # See update_species_tolerances() for a full example. Write to a
+#' # temporary folder here; the default is a per-user data folder.
+#' save_tolerance_update("all", path = tempdir())
 save_tolerance_update <- function(species = "all",
                                    path    = tools::R_user_dir("seafloormap", which = "data"),
                                    verbose = TRUE) {
@@ -721,11 +710,7 @@ save_tolerance_update <- function(species = "all",
 #' @return Invisibly: the loaded tolerance list.
 #' @export
 #' @examples
-#' \dontrun{
-#' load_tolerance_update("ostrea_edulis")
-#' # Now predict_oyster() uses the updated tolerances automatically
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#' }
+#' load_tolerance_update("all", path = tempdir())
 load_tolerance_update <- function(species = "all",
                                    path    = tools::R_user_dir("seafloormap", which = "data"),
                                    verbose = TRUE) {

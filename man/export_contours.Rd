@@ -24,8 +24,8 @@ vector GeoPackage (\code{.gpkg}). Load alongside the heatmap in QGIS for the
 depth-contour look shown in BioBase outputs.
 }
 \examples{
-\dontrun{
-export_geotiff(result, "oyster_heatmap.tif")
-export_contours("oyster_heatmap.tif")
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+tif <- file.path(tempdir(), "suitability.tif")
+export_geotiff(res, tif, resolution = 0.001, contours = FALSE)
+export_contours(tif, interval = 0.2)
 }

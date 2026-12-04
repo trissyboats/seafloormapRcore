@@ -47,20 +47,11 @@ that improved, degraded, or were stable).
 }
 }
 \examples{
-\dontrun{
-r2022 <- predict_oyster(survey_2022, "ostrea_edulis")
-r2023 <- predict_oyster(survey_2023, "ostrea_edulis")
-r2024 <- predict_oyster(survey_2024, "ostrea_edulis")
-
-comp <- compare_surveys(
-  surveys = list("2022" = r2022, "2023" = r2023, "2024" = r2024)
-)
-
-comp$summary        # mean scores by year
-comp$change         # year-on-year change
-
-# Pass to generate_report() for a full comparative HTML report
-generate_report(r2024, "monitoring_report.html",
-                title = "Kames Bay 3-Year Monitoring")
-}
+s2023 <- example_survey
+s2024 <- example_survey
+s2024$temperature <- s2024$temperature + 0.8
+r2023 <- predict_suitability(s2023, example_tolerances, contours = FALSE)
+r2024 <- predict_suitability(s2024, example_tolerances, contours = FALSE)
+comp <- compare_surveys(list("2023" = r2023, "2024" = r2024), verbose = FALSE)
+comp$summary
 }

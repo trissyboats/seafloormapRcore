@@ -96,18 +96,11 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Default calibration (300 kHz Nortek Signature)
-#' adcp <- read_nortek_adcp("survey.csv")
-#' adcp <- estimate_chlorophyll_from_backscatter(
-#'           adcp, backscatter_col = "amp_mean_dB",
-#'           frequency_khz = 300)
-#'
-#' # Custom calibration from water samples
-#' adcp <- estimate_chlorophyll_from_backscatter(
-#'           adcp, "amp_mean_dB", frequency_khz = 300,
-#'           calibration = c(a = 0.041, b = -0.52))
-#' }
+#' s <- example_survey
+#' s$amp_mean_dB <- seq(60, 80, length.out = nrow(s))
+#' s <- estimate_chlorophyll_from_backscatter(s, "amp_mean_dB",
+#'                                            frequency_khz = 300, verbose = FALSE)
+#' summary(s$chlorophyll)
 estimate_chlorophyll_from_backscatter <- function(df,
                                                    backscatter_col,
                                                    frequency_khz   = 600,
@@ -250,17 +243,11 @@ estimate_chlorophyll_from_backscatter <- function(df,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # ADCP data with near-seabed backscatter column
-#' survey <- classify_substrate_from_backscatter(survey,
-#'             backscatter_col = "bottom_backscatter_db",
-#'             is_sv = TRUE)
-#'
-#' # The substrate_hardness_index column feeds directly into predict_oyster()
-#' # as the 'substrate_hardness' variable
-#' names(survey)[names(survey) == "substrate_hardness_index"] <- "substrate_hardness"
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#' }
+#' s <- example_survey
+#' s$bottom_backscatter_db <- -40 + 25 * s$substrate_hardness
+#' s <- classify_substrate_from_backscatter(s, "bottom_backscatter_db",
+#'                                          verbose = FALSE)
+#' table(s$substrate_hardness_class)
 classify_substrate_from_backscatter <- function(df,
                                                  backscatter_col,
                                                  is_sv        = FALSE,

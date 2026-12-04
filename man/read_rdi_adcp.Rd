@@ -65,6 +65,7 @@ do not require \code{oce}.
 handled automatically. For moored deployments supply \code{lat} and \code{lon}.
 }
 \examples{
+# Needs a binary RDI file from an instrument and the optional 'oce' package:
 \dontrun{
 # Vessel-mounted WorkHorse II (GPS embedded in binary)
 adcp <- read_rdi_adcp("survey_2024.000")

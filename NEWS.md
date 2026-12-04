@@ -5,6 +5,27 @@
   seasonal overrides, evidence weighting, validation and export.
 * `sensitivity_analysis()`, `update_species_tolerances()` and
   `generate_summary_pdf()` look up a species key through whichever species
-  package is attached, and stop with a clear message if none is.
+  package is attached, and stop with a clear message if none is. They also
+  accept a tolerance list in place of the key.
+* New example data, `example_survey` and `example_tolerances`, both
+  synthetic. Help-page examples now run on them; only those that need
+  internet access, a login or an instrument binary file are not run.
+
+## Fixes made before release
+
+These were found while writing runnable examples. They change results only
+where the old code was wrong.
+
+* `assess_gear_feasibility()` reversed the sign of depth, although the
+  documented convention is positive = subtidal. Every subtidal location failed
+  every subtidal gear type.
+* `assess_gear_feasibility()` and `identify_resilient_sites()` stopped with a
+  message-formatting error when `verbose = TRUE` (the default).
+* `score_settlement()` failed on a raw survey, the input its help page
+  shows. It now applies the settlement exclusion limits first. Input that has
+  already been through `predict_suitability()` is scored as before.
+* `sensitivity_analysis()` dropped categorical variables (such as substrate)
+  from the background row, because it took their numeric median. It now uses
+  the most common category.
 * Copernicus Marine access uses each user's own login, read from
   `~/.Renviron`.

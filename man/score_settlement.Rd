@@ -30,15 +30,6 @@ The output can be compared directly against the adult suitability score from
 recruitment site."
 }
 \examples{
-\dontrun{
-adult_result     <- predict_oyster(survey, "ostrea_edulis")
-settlement_result <- score_settlement(survey, "ostrea_edulis")
-
-# Identify cells suitable for both adult survival AND natural recruitment
-combined <- merge(adult_result, settlement_result[, c("lat","lon",
-              "settlement_suitability","settlement_class")],
-              by = c("lat","lon"))
-combined$dual_suitable <- combined$suitability >= 0.6 &
-                          combined$settlement_suitability >= 0.6
-}
+set <- score_settlement(example_survey, species = "ostrea_edulis", verbose = FALSE)
+table(set$settlement_class)
 }

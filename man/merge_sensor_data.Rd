@@ -49,17 +49,14 @@ datasets are merged; cells that exist in only one dataset carry \code{NA} for
 variables from other sensors.
 }
 \examples{
-\dontrun{
-# Single run per sensor
-adcp    <- read_nortek_adcp("adcp.csv")
-biobase <- read_generic_csv("biobase.csv")
-survey  <- merge_sensor_data(adcp = adcp, biobase = biobase)
-
-# Multiple ADCP runs (different survey days) -- automatically stacked
-adcp1  <- read_nortek_adcp("survey_jan.csv")
-adcp2  <- read_nortek_adcp("survey_feb.csv")
-survey <- merge_sensor_data(adcp = list(adcp1, adcp2), biobase = biobase)
-
-result <- predict_oyster(survey, "ostrea_edulis", output_geotiff = "map.tif")
-}
+f1 <- file.path(tempdir(), "probe.csv"); f2 <- file.path(tempdir(), "soundings.xyz")
+write.csv(example_survey[, c("lat", "lon", "date", "temperature", "salinity")],
+          f1, row.names = FALSE)
+writeLines("# lon lat depth", f2)
+write.table(example_survey[, c("lon", "lat", "depth")], f2,
+            row.names = FALSE, col.names = FALSE, append = TRUE)
+probe <- read_generic_csv(f1, min_obs = 1, verbose = FALSE)
+bathy <- read_soundings_xyz(f2, min_soundings = 1, verbose = FALSE)
+survey <- merge_sensor_data(probe = probe, bathy = bathy, verbose = FALSE)
+head(survey)
 }

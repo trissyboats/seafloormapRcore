@@ -18,8 +18,9 @@ sensitivity_analysis(
 \item{predicted}{Dataframe from \code{oystermapR::predict_oyster()} containing \code{lat}, \code{lon},
 \code{suitability}, and per-variable score/weight columns.}
 
-\item{species}{Character. Species key (e.g. \code{"ostrea_edulis"}). Used to
-retrieve tolerance parameters for the scoring function.}
+\item{species}{Character species key (e.g. \code{"ostrea_edulis"}), looked up
+in an attached species package, or a tolerance list such as
+\link{example_tolerances}.}
 
 \item{variable}{Character. Name of the focal variable to vary (e.g.
 \code{"temperature"}, \code{"salinity"}, \code{"depth"}).}
@@ -58,27 +59,11 @@ Partial dependence is a standard diagnostic for SDM publication (Elith et al.
 responses match ecological expectations before submission.
 }
 \examples{
-\dontrun{
-result <- predict_oyster(survey, "ostrea_edulis")
-
-# Temperature response curve
-temp_pd <- sensitivity_analysis(result, "ostrea_edulis", "temperature")
-plot(temp_pd$x, temp_pd$suitability, type="l",
-     xlab="Temperature (degrees C)", ylab="Suitability",
-     main="Partial dependence: temperature")
-
-# Salinity response (summer)
-sal_pd <- sensitivity_analysis(result, "ostrea_edulis", "salinity",
-                               season = "summer")
-
-# ggplot2 version
-library(ggplot2)
-ggplot(temp_pd, aes(x, suitability)) +
-  geom_line(colour="steelblue", linewidth=1.2) +
-  geom_ribbon(aes(ymin=0, ymax=suitability), alpha=0.2, fill="steelblue") +
-  labs(x="Temperature (degrees C)", y="Suitability \[0-1\]") +
-  theme_minimal()
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+pd  <- sensitivity_analysis(res, example_tolerances, "temperature",
+                            verbose = FALSE)
+plot(pd$x, pd$suitability, type = "l", xlab = "Temperature (degrees C)",
+     ylab = "Suitability")
 }
 \references{
 Elith et al. (2008) J Animal Ecology 77:802-813.

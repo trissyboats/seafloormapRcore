@@ -8,7 +8,7 @@ confidence_score(components, weights)
 }
 \arguments{
 \item{components}{A named list of numeric vectors on [0, 1], each a
-confidence component — for example how a class was derived (a fitted
+confidence component -- for example how a class was derived (a fitted
 physical model, a cluster assignment, an ordinal bin) or whether a
 location had an independent second observation.}
 
@@ -21,7 +21,7 @@ Numeric vector of combined confidence.
 \description{
 Per-location confidence \strong{within the observed layers}, kept deliberately
 separate from coverage. Multiplying the two would drive every location below
-any usable class threshold on a low-coverage survey — technically honest,
+any usable class threshold on a low-coverage survey -- technically honest,
 useless as a product. So coverage is reported once, loudly, at survey level,
 and this carries the location-to-location variation.
 }

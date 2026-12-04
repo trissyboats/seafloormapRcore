@@ -33,12 +33,12 @@ After stacking, pass the result into \code{\link[=merge_sensor_data]{merge_senso
 other sensor datasets as usual.
 }
 \examples{
-\dontrun{
-# Stack two ADCP runs before merging with other sensors
-adcp_mon <- read_nortek_adcp("survey_monday.csv")
-adcp_thu <- read_nortek_adcp("survey_thursday.csv")
-adcp_all <- stack_surveys(adcp_mon, adcp_thu)
-
-survey <- merge_sensor_data(adcp = adcp_all, bathy = bathy_df)
-}
+f1 <- file.path(tempdir(), "probe_mon.csv"); f2 <- file.path(tempdir(), "probe_thu.csv")
+d <- example_survey[, c("lat", "lon", "date", "temperature", "salinity")]
+write.csv(d[1:32, ], f1, row.names = FALSE)
+write.csv(d[33:64, ], f2, row.names = FALSE)
+mon <- read_generic_csv(f1, min_obs = 1, verbose = FALSE)
+thu <- read_generic_csv(f2, min_obs = 1, verbose = FALSE)
+both <- stack_surveys(mon, thu, verbose = FALSE)
+nrow(both)
 }

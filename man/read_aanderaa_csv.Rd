@@ -51,15 +51,18 @@ leave as \code{"auto"} and the function will detect units from the column header
 or by range-checking the data.
 }
 \examples{
-\dontrun{
-# Moored RCM Blue at Strangford Lough narrows
-rcm <- read_aanderaa_csv(
-  "strangford_rcm_2024.csv",
-  lat = 54.398,
-  lon = -5.558
+# A made-up moored current meter export
+set.seed(1)
+rcm <- data.frame(
+  Time = format(as.POSIXct("2024-06-15", tz = "UTC") + 600 * (1:48)),
+  "Current Speed" = abs(rnorm(48, 25, 8)),   # cm/s
+  Temperature = rnorm(48, 13.5, 0.2),
+  check.names = FALSE
 )
-survey <- merge_sensor_data(adcp = rcm, bathy = bathy)
-}
+f <- file.path(tempdir(), "rcm.csv")
+write.csv(rcm, f, row.names = FALSE)
+cur <- read_aanderaa_csv(f, lat = 54.398, lon = -5.558, verbose = FALSE)
+head(cur)
 }
 \seealso{
 \code{\link[=read_rdi_adcp]{read_rdi_adcp()}}, \code{\link[=read_nortek_aquadopp]{read_nortek_aquadopp()}}, \code{\link[=merge_sensor_data]{merge_sensor_data()}}

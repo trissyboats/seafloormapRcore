@@ -74,15 +74,9 @@ contains calibrated volume backscatter (Sv in dB), set \code{is_sv = TRUE}
 and a sign-flip is applied (less negative Sv = stronger return = harder).
 }
 \examples{
-\dontrun{
-# ADCP data with near-seabed backscatter column
-survey <- classify_substrate_from_backscatter(survey,
-            backscatter_col = "bottom_backscatter_db",
-            is_sv = TRUE)
-
-# The substrate_hardness_index column feeds directly into predict_oyster()
-# as the 'substrate_hardness' variable
-names(survey)[names(survey) == "substrate_hardness_index"] <- "substrate_hardness"
-result <- predict_oyster(survey, "ostrea_edulis")
-}
+s <- example_survey
+s$bottom_backscatter_db <- -40 + 25 * s$substrate_hardness
+s <- classify_substrate_from_backscatter(s, "bottom_backscatter_db",
+                                         verbose = FALSE)
+table(s$substrate_hardness_class)
 }

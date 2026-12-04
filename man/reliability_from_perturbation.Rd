@@ -52,7 +52,7 @@ understates the uncertainty that matters here.
 \code{derive} handles quantities computed \emph{from} the noisy layer rather than
 measured directly. Slope, curvature and bathymetric position index all
 inherit their error from the depth surface, and perturbing depth before
-deriving them propagates it correctly — whereas perturbing the derived
+deriving them propagates it correctly -- whereas perturbing the derived
 layer directly would not.
 }
 \examples{

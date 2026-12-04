@@ -7,15 +7,15 @@
 \title{seafloormapRcore: Shared Engine for Sessile Marine Species Suitability Mapping}
 \description{
 \code{seafloormapRcore} provides the species-agnostic engine that powers the
-\code{seafloormapR} family of habitat-suitability packages — \code{oystermapR},
+\code{seafloormapR} family of habitat-suitability packages -- \code{oystermapR},
 \code{musselmapR}, \code{clammapR}, \code{scallopmapR}, and forthcoming siblings for
 barnacles, pen shells, reef-building polychaetes, seagrass, mangroves,
 kelp, corals, and more.
 
 Each species package supplies its own tolerance lookup table and a thin
-\verb{predict_<species>()} wrapper. The heavy lifting — exclusion checks,
+\verb{predict_<species>()} wrapper. The heavy lifting -- exclusion checks,
 rank-reciprocal weighted scoring, seasonal overrides, Bayesian tolerance updating,
-wave/sediment/dispersal modules, validation, GeoTIFF export — lives here.
+wave/sediment/dispersal modules, validation, GeoTIFF export -- lives here.
 
 Users normally do not call \code{seafloormapRcore} directly. Use the species
 package matching your taxon, or \code{SeafloorSpeciesmapR} for cross-species

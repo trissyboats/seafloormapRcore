@@ -68,10 +68,22 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' adcp <- read_nortek_adcp("S104456A008_AWE_Melfort_merged.csv")
-#' print(adcp)
-#' }
+#' # A made-up export in the Signature CSV layout: velocity bins VelE_binN and
+#' # VelN_binN (m/s), GPS position and time.
+#' set.seed(1)
+#' n <- 60
+#' adcp_csv <- data.frame(
+#'   adcp_time_utc = format(as.POSIXct("2024-06-15 08:00", tz = "UTC") + 10 * (1:n)),
+#'   gps_lat = 56.41 + cumsum(rnorm(n, 0, 2e-5)),
+#'   gps_lon = -5.49 + cumsum(rnorm(n, 0, 2e-5)),
+#'   VelE_bin1 = rnorm(n, 0.20, 0.03), VelN_bin1 = rnorm(n, 0.10, 0.03),
+#'   VelE_bin2 = rnorm(n, 0.25, 0.03), VelN_bin2 = rnorm(n, 0.12, 0.03),
+#'   VelE_bin3 = rnorm(n, 0.30, 0.03), VelN_bin3 = rnorm(n, 0.15, 0.03)
+#' )
+#' f <- file.path(tempdir(), "signature.csv")
+#' write.csv(adcp_csv, f, row.names = FALSE)
+#' adcp <- read_nortek_adcp(f, spatial_res = 3, verbose = FALSE)
+#' head(adcp)
 read_nortek_adcp <- function(file,
                              spatial_res          = 4L,
                              min_obs              = 5L,
@@ -305,17 +317,15 @@ read_nortek_adcp <- function(file,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Lowrance BioBase export (automatic column matching)
-#' biobase <- read_generic_csv("biobase_export.csv")
-#'
-#' # With explicit column mapping
-#' probe <- read_generic_csv(
-#'   "ctd_data.csv",
-#'   col_map = c(lat="Lat", lon="Lon", temperature="Temp", salinity="Sal",
-#'               dissolved_oxygen="DO_mgl")
-#' )
-#' }
+#' f <- file.path(tempdir(), "probe.csv")
+#' write.csv(data.frame(Lat = example_survey$lat, Lon = example_survey$lon,
+#'                      Temp = example_survey$temperature,
+#'                      Sal = example_survey$salinity,
+#'                      date = example_survey$date), f, row.names = FALSE)
+#' probe <- read_generic_csv(f, col_map = c(lat = "Lat", lon = "Lon",
+#'                                          temperature = "Temp", salinity = "Sal"),
+#'                           min_obs = 1, verbose = FALSE)
+#' head(probe)
 read_generic_csv <- function(file,
                              col_map         = NULL,
                              spatial_res     = 4L,
@@ -533,14 +543,14 @@ read_generic_csv <- function(file,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Stack two ADCP runs before merging with other sensors
-#' adcp_mon <- read_nortek_adcp("survey_monday.csv")
-#' adcp_thu <- read_nortek_adcp("survey_thursday.csv")
-#' adcp_all <- stack_surveys(adcp_mon, adcp_thu)
-#'
-#' survey <- merge_sensor_data(adcp = adcp_all, bathy = bathy_df)
-#' }
+#' f1 <- file.path(tempdir(), "probe_mon.csv"); f2 <- file.path(tempdir(), "probe_thu.csv")
+#' d <- example_survey[, c("lat", "lon", "date", "temperature", "salinity")]
+#' write.csv(d[1:32, ], f1, row.names = FALSE)
+#' write.csv(d[33:64, ], f2, row.names = FALSE)
+#' mon <- read_generic_csv(f1, min_obs = 1, verbose = FALSE)
+#' thu <- read_generic_csv(f2, min_obs = 1, verbose = FALSE)
+#' both <- stack_surveys(mon, thu, verbose = FALSE)
+#' nrow(both)
 stack_surveys <- function(..., spatial_res = 4L, verbose = TRUE) {
 
   dfs <- list(...)
@@ -653,19 +663,16 @@ stack_surveys <- function(..., spatial_res = 4L, verbose = TRUE) {
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Single run per sensor
-#' adcp    <- read_nortek_adcp("adcp.csv")
-#' biobase <- read_generic_csv("biobase.csv")
-#' survey  <- merge_sensor_data(adcp = adcp, biobase = biobase)
-#'
-#' # Multiple ADCP runs (different survey days) -- automatically stacked
-#' adcp1  <- read_nortek_adcp("survey_jan.csv")
-#' adcp2  <- read_nortek_adcp("survey_feb.csv")
-#' survey <- merge_sensor_data(adcp = list(adcp1, adcp2), biobase = biobase)
-#'
-#' result <- predict_oyster(survey, "ostrea_edulis", output_geotiff = "map.tif")
-#' }
+#' f1 <- file.path(tempdir(), "probe.csv"); f2 <- file.path(tempdir(), "soundings.xyz")
+#' write.csv(example_survey[, c("lat", "lon", "date", "temperature", "salinity")],
+#'           f1, row.names = FALSE)
+#' writeLines("# lon lat depth", f2)
+#' write.table(example_survey[, c("lon", "lat", "depth")], f2,
+#'             row.names = FALSE, col.names = FALSE, append = TRUE)
+#' probe <- read_generic_csv(f1, min_obs = 1, verbose = FALSE)
+#' bathy <- read_soundings_xyz(f2, min_soundings = 1, verbose = FALSE)
+#' survey <- merge_sensor_data(probe = probe, bathy = bathy, verbose = FALSE)
+#' head(survey)
 merge_sensor_data <- function(...,
                               spatial_res = 4L,
                               date_source = NULL,
@@ -836,18 +843,19 @@ merge_sensor_data <- function(...,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Moored deployment (fixed position)
-#' adcp <- read_nortek_aquadopp(
-#'   "harbour_mouth_aqd.csv",
-#'   lat = 56.512, lon = -5.403
+#' # A made-up moored record in ENU layout (East_N, North_N in m/s)
+#' set.seed(1)
+#' n <- 60
+#' aqd_csv <- data.frame(
+#'   datetime = format(as.POSIXct("2024-06-15 08:00", tz = "UTC") + 600 * (1:n)),
+#'   temperature = rnorm(n, 14, 0.2), pressure = rnorm(n, 12, 0.3),
+#'   East_1 = rnorm(n, 0.15, 0.05), North_1 = rnorm(n, 0.05, 0.05),
+#'   East_2 = rnorm(n, 0.20, 0.05), North_2 = rnorm(n, 0.08, 0.05)
 #' )
-#'
-#' # Vessel-mounted with GPS columns in the file
-#' adcp <- read_nortek_aquadopp("transect_enu.csv")
-#'
-#' survey <- merge_sensor_data(adcp = adcp, bathy = bathy)
-#' }
+#' f <- file.path(tempdir(), "aquadopp.csv")
+#' write.csv(aqd_csv, f, row.names = FALSE)
+#' aqd <- read_nortek_aquadopp(f, lat = 56.41, lon = -5.49, verbose = FALSE)
+#' head(aqd)
 read_nortek_aquadopp <- function(file,
                                   beam_files          = NULL,
                                   lat                 = NULL,
@@ -1058,6 +1066,7 @@ read_nortek_aquadopp <- function(file,
 #' @seealso [read_nortek_adcp()], [read_nortek_aquadopp()], [merge_sensor_data()]
 #' @export
 #' @examples
+#' # Needs a binary RDI file from an instrument and the optional 'oce' package:
 #' \dontrun{
 #' # Vessel-mounted WorkHorse II (GPS embedded in binary)
 #' adcp <- read_rdi_adcp("survey_2024.000")
@@ -1272,15 +1281,18 @@ read_rdi_adcp <- function(file,
 #' @seealso [read_rdi_adcp()], [read_nortek_aquadopp()], [merge_sensor_data()]
 #' @export
 #' @examples
-#' \dontrun{
-#' # Moored RCM Blue at Strangford Lough narrows
-#' rcm <- read_aanderaa_csv(
-#'   "strangford_rcm_2024.csv",
-#'   lat = 54.398,
-#'   lon = -5.558
+#' # A made-up moored current meter export
+#' set.seed(1)
+#' rcm <- data.frame(
+#'   Time = format(as.POSIXct("2024-06-15", tz = "UTC") + 600 * (1:48)),
+#'   "Current Speed" = abs(rnorm(48, 25, 8)),   # cm/s
+#'   Temperature = rnorm(48, 13.5, 0.2),
+#'   check.names = FALSE
 #' )
-#' survey <- merge_sensor_data(adcp = rcm, bathy = bathy)
-#' }
+#' f <- file.path(tempdir(), "rcm.csv")
+#' write.csv(rcm, f, row.names = FALSE)
+#' cur <- read_aanderaa_csv(f, lat = 54.398, lon = -5.558, verbose = FALSE)
+#' head(cur)
 read_aanderaa_csv <- function(file,
                                lat                  = NULL,
                                lon                  = NULL,

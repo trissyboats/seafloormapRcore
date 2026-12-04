@@ -28,9 +28,5 @@ restores it into the session cache. Subsequent calls to \code{oystermapR::predic
 and \code{\link[=score_locations]{score_locations()}} will automatically use the loaded parameters.
 }
 \examples{
-\dontrun{
-load_tolerance_update("ostrea_edulis")
-# Now predict_oyster() uses the updated tolerances automatically
-result <- predict_oyster(survey, "ostrea_edulis")
-}
+load_tolerance_update("all", path = tempdir())
 }

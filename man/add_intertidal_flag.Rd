@@ -58,11 +58,8 @@ gigas} (Pacific oyster) full depth scores for intertidal cells, reflecting
 its strong intertidal ecology in NW European waters.
 }
 \examples{
-\dontrun{
-survey <- auto_tidal_correct(survey, datetime_col = "date")
-survey <- add_intertidal_flag(survey)
-
-# Check intertidal coverage
-table(survey$intertidal_zone)
-}
+s <- example_survey
+s$depth[1:4] <- c(-0.5, 0.2, 0.8, 1.5)   # a few shallow points
+s <- add_intertidal_flag(s, verbose = FALSE)
+table(s$intertidal_zone)
 }

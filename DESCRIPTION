@@ -49,3 +49,4 @@ Suggests:
     oce (>= 1.7.0)
 Depends:
     R (>= 4.1.0)
+LazyData: true

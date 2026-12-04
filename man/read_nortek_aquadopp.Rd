@@ -72,16 +72,17 @@ that case supply \code{lat} and \code{lon} directly; all output rows receive tha
 fixed position.
 }
 \examples{
-\dontrun{
-# Moored deployment (fixed position)
-adcp <- read_nortek_aquadopp(
-  "harbour_mouth_aqd.csv",
-  lat = 56.512, lon = -5.403
+# A made-up moored record in ENU layout (East_N, North_N in m/s)
+set.seed(1)
+n <- 60
+aqd_csv <- data.frame(
+  datetime = format(as.POSIXct("2024-06-15 08:00", tz = "UTC") + 600 * (1:n)),
+  temperature = rnorm(n, 14, 0.2), pressure = rnorm(n, 12, 0.3),
+  East_1 = rnorm(n, 0.15, 0.05), North_1 = rnorm(n, 0.05, 0.05),
+  East_2 = rnorm(n, 0.20, 0.05), North_2 = rnorm(n, 0.08, 0.05)
 )
-
-# Vessel-mounted with GPS columns in the file
-adcp <- read_nortek_aquadopp("transect_enu.csv")
-
-survey <- merge_sensor_data(adcp = adcp, bathy = bathy)
-}
+f <- file.path(tempdir(), "aquadopp.csv")
+write.csv(aqd_csv, f, row.names = FALSE)
+aqd <- read_nortek_aquadopp(f, lat = 56.41, lon = -5.49, verbose = FALSE)
+head(aqd)
 }

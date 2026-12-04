@@ -51,15 +51,15 @@
 #' @return Invisibly returns a named list of the options set.
 #' @export
 #' @examples
-#' \dontrun{
-#' # Use your own free Copernicus Marine account. Keep the login out of
+#' seafloormap_live_config(show_config = TRUE)
+#'
+#' # Needs your own free Copernicus Marine account. Keep the login out of
 #' # scripts: put CMEMS_USERNAME and CMEMS_PASSWORD in ~/.Renviron.
+#' \dontrun{
 #' seafloormap_live_config(
 #'   cmems_user     = Sys.getenv("CMEMS_USERNAME"),
 #'   cmems_password = Sys.getenv("CMEMS_PASSWORD")
 #' )
-#' # Then use fetch_live = TRUE in any supporting function
-#' score_hab_risk(result, species = "ostrea_edulis", fetch_live = TRUE)
 #' }
 seafloormap_live_config <- function(cmems_user     = NULL,
                                     cmems_password  = NULL,
@@ -122,11 +122,18 @@ seafloormap_live_config <- function(cmems_user     = NULL,
 #'
 #' @export
 #' @examples
+#' # Needs internet access and, for Copernicus sources, your own free account:
 #' \dontrun{
-#' seafloormap_live_config(cmems_user = "u", cmems_password = "p")
-#' live <- fetch_live_environmental_data(survey, sources = c("ices_hab", "ices_vms"))
-#' result <- score_hab_risk(result, hab_data = live$ices_hab, species = "ostrea_edulis")
-#' result <- score_anthropogenic_disturbance(result, trawling_data = live$ices_vms)
+#' seafloormap_live_config(
+#'   cmems_user     = Sys.getenv("CMEMS_USERNAME"),
+#'   cmems_password = Sys.getenv("CMEMS_PASSWORD")
+#' )
+#' live <- fetch_live_environmental_data(example_survey,
+#'                                       sources = c("ices_hab", "ices_vms"))
+#' res <- predict_suitability(example_survey, example_tolerances,
+#'                            contours = FALSE)
+#' res <- score_hab_risk(res, hab_data = live$ices_hab)
+#' res <- score_anthropogenic_disturbance(res, trawling_data = live$ices_vms)
 #' }
 fetch_live_environmental_data <- function(survey,
                                            sources    = "all",

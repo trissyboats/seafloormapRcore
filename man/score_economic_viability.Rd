@@ -47,21 +47,10 @@ habitat (from \code{\link[=analyse_connectivity]{analyse_connectivity()}} if ava
 }
 }
 \examples{
-\dontrun{
-result <- predict_oyster(survey, "ostrea_edulis")
-result <- assess_gear_feasibility(result)
-result <- analyse_connectivity(result)
-
-harbours <- data.frame(
-  name = c("Tarbert","Portavadie"),
-  lat  = c(55.865, 55.875),
-  lon  = c(-5.425, -5.300)
-)
-
-result <- score_economic_viability(result, harbours = harbours,
-                                    target = "aquaculture")
-
-# Best aquaculture candidates
-subset(result, viability_class \%in\% c("Good","Excellent"))
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+res <- assess_gear_feasibility(res, verbose = FALSE)
+harbours <- data.frame(name = c("North quay", "South slip"),
+                       lat = c(56.420, 56.395), lon = c(-5.505, -5.470))
+res <- score_economic_viability(res, harbours = harbours, target = "aquaculture")
+table(res$viability_class)
 }

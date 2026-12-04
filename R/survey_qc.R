@@ -52,18 +52,11 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Run QC before modelling
-#' survey_qc <- qc_survey_data(survey, datetime_col = "timestamp")
-#'
-#' # Inspect flagged rows
-#' flagged <- subset(survey_qc, qc_status %in% c("review","fail"))
-#' View(flagged)
-#'
-#' # Apply flags (replace flagged values with NA) before scoring
-#' survey_clean <- qc_survey_data(survey, apply_flags = TRUE)
-#' result <- predict_oyster(survey_clean, "ostrea_edulis")
-#' }
+#' s <- example_survey
+#' s$temperature[5] <- 40   # an implausible value
+#' qc <- qc_survey_data(s, datetime_col = "datetime", verbose = FALSE)
+#' table(qc$qc_status)
+#' clean <- qc_survey_data(s, apply_flags = TRUE, verbose = FALSE)
 qc_survey_data <- function(df,
                              datetime_col    = "datetime",
                              iqr_k           = 3.0,

@@ -100,17 +100,9 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#' result <- assess_gear_feasibility(result)
-#'
-#' # Sites where longline is feasible AND suitability is High
-#' longline_sites <- subset(result,
-#'   gear_longline_feasible & suitability_class == "High")
-#'
-#' # Restoration reef sites (no farming licence needed)
-#' reef_sites <- subset(result, gear_restoration_reef_feasible)
-#' }
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' res <- assess_gear_feasibility(res)
+#' colSums(res[, grep("_feasible$", names(res))])
 assess_gear_feasibility <- function(result,
                                      gear_types   = names(.gear_specs),
                                      depth_col    = "depth",
@@ -138,7 +130,9 @@ assess_gear_feasibility <- function(result,
     # Depth check
     if (has_depth) {
       d <- result[[depth_col]]
-      d_adj <- -d  # depth column: positive = below surface; convert to depth below CD
+      # Depth below chart datum, positive = subtidal (as documented). This
+      # used to be negated, so every subtidal point failed every gear type.
+      d_adj <- d
       depth_ok <- !is.na(d_adj) & d_adj >= spec$depth_min & d_adj <= spec$depth_max
       depth_score <- ifelse(
         is.na(d_adj), 0.5,
@@ -205,7 +199,7 @@ assess_gear_feasibility <- function(result,
     cli::cli_h2("Gear Feasibility Assessment")
     for (gt in gear_types) {
       n_feas <- sum(result[[paste0("gear_", gt, "_feasible")]], na.rm = TRUE)
-      cli::cli_inform("  {.gear_specs[[gt]]$name}: {n_feas} / {n} locations feasible")
+      cli::cli_inform("  {(.gear_specs[[gt]]$name)}: {n_feas} / {n} locations feasible")
     }
     cli::cli_inform(c(
       "i" = paste0("Mean gear options per location: ",
@@ -249,23 +243,12 @@ assess_gear_feasibility <- function(result,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#' result <- assess_gear_feasibility(result)
-#' result <- analyse_connectivity(result)
-#'
-#' harbours <- data.frame(
-#'   name = c("Tarbert","Portavadie"),
-#'   lat  = c(55.865, 55.875),
-#'   lon  = c(-5.425, -5.300)
-#' )
-#'
-#' result <- score_economic_viability(result, harbours = harbours,
-#'                                     target = "aquaculture")
-#'
-#' # Best aquaculture candidates
-#' subset(result, viability_class %in% c("Good","Excellent"))
-#' }
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' res <- assess_gear_feasibility(res, verbose = FALSE)
+#' harbours <- data.frame(name = c("North quay", "South slip"),
+#'                        lat = c(56.420, 56.395), lon = c(-5.505, -5.470))
+#' res <- score_economic_viability(res, harbours = harbours, target = "aquaculture")
+#' table(res$viability_class)
 score_economic_viability <- function(result,
                                       harbours = NULL,
                                       target   = c("restoration","aquaculture"),

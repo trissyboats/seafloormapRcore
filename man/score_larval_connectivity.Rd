@@ -48,7 +48,7 @@ sources.}
 \item \code{dest_lat}, \code{dest_lon}: coordinates of the destination
 \item \code{weight}: connectivity weight [0, 1] (e.g. settlement probability or
 proportional larval flux). Higher = stronger connection.
-OpenDrift export tip: \verb{\dontrun{write.csv(connectivity_matrix, "cm.csv")}}.
+OpenDrift export tip: \code{write.csv(connectivity_matrix, "cm.csv")}.
 }}
 
 \item{matrix_match_radius_deg}{Numeric. Spatial matching tolerance in decimal
@@ -119,34 +119,16 @@ PLD values are literature-derived:\tabular{llll}{
 }
 
 \examples{
-\dontrun{
-result <- predict_oyster(survey, "ostrea_edulis")
-
-# Route 1 only -- built-in dispersal kernel
-result <- score_larval_connectivity(result, species = "ostrea_edulis")
-
-# Route 1 with custom dispersal distance (e.g. strong tidal excursion)
-result <- score_larval_connectivity(result, species = "ostrea_edulis",
-                                    tidal_excursion_km = 10)
-
-# Route 1 with manual dispersal override
-result <- score_larval_connectivity(result, dispersal_km = 8)
-
-# Route 2 -- external connectivity matrix from OpenDrift
-cm <- read.csv("opendrift_connectivity.csv")
-# Required columns: source_lat, source_lon, dest_lat, dest_lon, weight
-result <- score_larval_connectivity(result,
-           species             = "ostrea_edulis",
-           connectivity_matrix = cm)
-
-# Inspect isolated patches -- need artificial seeding
-isolated <- subset(result,
-  larval_connectivity_class == "Isolated" & suitability_class == "High")
-
-# Strong candidates: high suitability AND high connectivity
-targets <- subset(result,
-  suitability_class == "High" & larval_connectivity_class == "Highly connected")
-}
+res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+# Built-in dispersal kernel with a chosen dispersal distance
+res <- score_larval_connectivity(res, dispersal_km = 2, verbose = FALSE)
+table(res$larval_connectivity_class)
+# Or an external connectivity matrix, for example from OpenDrift
+cm <- data.frame(source_lat = 56.41, source_lon = -5.49,
+                 dest_lat = 56.415, dest_lon = -5.48, weight = 1)
+res <- score_larval_connectivity(res, dispersal_km = 2,
+                                 connectivity_matrix = cm,
+                                 verbose = FALSE)
 }
 \references{
 Cowen R.K. & Sponaugle S. (2009) Annual Review of Marine Science 1:443--466.

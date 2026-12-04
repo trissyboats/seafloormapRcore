@@ -102,21 +102,13 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#'
-#' # Basic risk scoring (temperature-driven only)
-#' result <- score_disease_risk(result, "ostrea_edulis")
-#'
-#' # With known Bonamia-positive site locations
-#' infected <- data.frame(lat = c(55.8, 56.1), lon = c(-5.2, -5.4))
-#' result <- score_disease_risk(result, "ostrea_edulis",
-#'                               known_sites = infected)
-#'
-#' # Sites with high ecological suitability but also high disease risk
-#' flagged <- subset(result,
-#'   suitability_class == "High" & disease_risk_class %in% c("High","Critical"))
-#' }
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' res <- score_disease_risk(res, species = "ostrea_edulis", verbose = FALSE)
+#' table(res$disease_risk_class)
+#' # With known infected sites
+#' infected <- data.frame(lat = 56.41, lon = -5.49)
+#' res <- score_disease_risk(res, "ostrea_edulis", known_sites = infected,
+#'                           verbose = FALSE)
 score_disease_risk <- function(result,
                                 species       = "ostrea_edulis",
                                 known_sites   = NULL,

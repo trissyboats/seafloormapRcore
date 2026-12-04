@@ -54,13 +54,14 @@ The function bins particles into a grid and computes the fraction of particles
 from each source bin that arrive in each destination bin.
 }
 \examples{
-\dontrun{
-# After running OpenDrift simulation and exporting CSV:
-cm <- parse_opendrift_connectivity("opendrift_output.csv", bin_deg = 0.05)
-
-result <- predict_oyster(survey, "ostrea_edulis")
-result <- score_larval_connectivity(result,
-            species             = "ostrea_edulis",
-            connectivity_matrix = cm)
-}
+f <- file.path(tempdir(), "opendrift.csv")
+set.seed(1)
+# Made-up particle end points: 50 larvae released at one site
+od <- data.frame(origin_lat = 56.41, origin_lon = -5.49,
+                 final_lat = 56.41 + rnorm(50, 0, 0.02),
+                 final_lon = -5.49 + rnorm(50, 0, 0.03),
+                 status = "settled")
+write.csv(od, f, row.names = FALSE)
+cm <- parse_opendrift_connectivity(f, bin_deg = 0.02, verbose = FALSE)
+head(cm)
 }

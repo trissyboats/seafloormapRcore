@@ -61,9 +61,11 @@ low backscatter -> soft substrate (mud, fine sand).
 }
 }
 \examples{
-\dontrun{
-bathy_df   <- read_sonar_tif("kames_bay_bathy.tif",    type = "bathy")
-sidescan_df <- read_sonar_tif("kames_bay_sidescan.tif", type = "sidescan")
-survey <- merge_sensor_data(bathy = bathy_df, sidescan = sidescan_df, adcp = adcp_df)
-}
+r <- terra::rast(nrows = 20, ncols = 20, xmin = -5.50, xmax = -5.47,
+                 ymin = 56.40, ymax = 56.42, crs = "EPSG:4326",
+                 vals = seq(2, 25, length.out = 400))
+f <- file.path(tempdir(), "bathy.tif")
+terra::writeRaster(r, f, overwrite = TRUE)
+bathy <- read_sonar_tif(f, type = "bathy", verbose = FALSE)
+head(bathy)
 }

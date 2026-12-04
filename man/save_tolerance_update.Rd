@@ -27,8 +27,7 @@ that updated parameters persist across R sessions. Load again with
 \code{\link[=load_tolerance_update]{load_tolerance_update()}}.
 }
 \examples{
-\dontrun{
-save_tolerance_update("ostrea_edulis")
-save_tolerance_update("all", path = "data/bayes_updates/")
-}
+# See update_species_tolerances() for a full example. Write to a
+# temporary folder here; the default is a per-user data folder.
+save_tolerance_update("all", path = tempdir())
 }

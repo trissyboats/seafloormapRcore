@@ -343,7 +343,7 @@
 #'   - `dest_lat`, `dest_lon`: coordinates of the destination
 #'   - `weight`: connectivity weight \[0, 1\] (e.g. settlement probability or
 #'     proportional larval flux). Higher = stronger connection.
-#'   OpenDrift export tip: `\dontrun{write.csv(connectivity_matrix, "cm.csv")}`.
+#'   OpenDrift export tip: `write.csv(connectivity_matrix, "cm.csv")`.
 #' @param matrix_match_radius_deg Numeric. Spatial matching tolerance in decimal
 #'   degrees for linking matrix entries to result rows (default 0.10 approx. 10 km).
 #' @param verbose Logical. Print dispersal parameters and connectivity summary
@@ -374,34 +374,16 @@
 #' Trimble A.C. et al. (2009) J Shellfish Research 28:43--53.
 #'
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#'
-#' # Route 1 only -- built-in dispersal kernel
-#' result <- score_larval_connectivity(result, species = "ostrea_edulis")
-#'
-#' # Route 1 with custom dispersal distance (e.g. strong tidal excursion)
-#' result <- score_larval_connectivity(result, species = "ostrea_edulis",
-#'                                     tidal_excursion_km = 10)
-#'
-#' # Route 1 with manual dispersal override
-#' result <- score_larval_connectivity(result, dispersal_km = 8)
-#'
-#' # Route 2 -- external connectivity matrix from OpenDrift
-#' cm <- read.csv("opendrift_connectivity.csv")
-#' # Required columns: source_lat, source_lon, dest_lat, dest_lon, weight
-#' result <- score_larval_connectivity(result,
-#'            species             = "ostrea_edulis",
-#'            connectivity_matrix = cm)
-#'
-#' # Inspect isolated patches -- need artificial seeding
-#' isolated <- subset(result,
-#'   larval_connectivity_class == "Isolated" & suitability_class == "High")
-#'
-#' # Strong candidates: high suitability AND high connectivity
-#' targets <- subset(result,
-#'   suitability_class == "High" & larval_connectivity_class == "Highly connected")
-#' }
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' # Built-in dispersal kernel with a chosen dispersal distance
+#' res <- score_larval_connectivity(res, dispersal_km = 2, verbose = FALSE)
+#' table(res$larval_connectivity_class)
+#' # Or an external connectivity matrix, for example from OpenDrift
+#' cm <- data.frame(source_lat = 56.41, source_lon = -5.49,
+#'                  dest_lat = 56.415, dest_lon = -5.48, weight = 1)
+#' res <- score_larval_connectivity(res, dispersal_km = 2,
+#'                                  connectivity_matrix = cm,
+#'                                  verbose = FALSE)
 score_larval_connectivity <- function(result,
                                        species              = NULL,
                                        dispersal_km         = NULL,
@@ -810,15 +792,16 @@ score_larval_connectivity <- function(result,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # After running OpenDrift simulation and exporting CSV:
-#' cm <- parse_opendrift_connectivity("opendrift_output.csv", bin_deg = 0.05)
-#'
-#' result <- predict_oyster(survey, "ostrea_edulis")
-#' result <- score_larval_connectivity(result,
-#'             species             = "ostrea_edulis",
-#'             connectivity_matrix = cm)
-#' }
+#' f <- file.path(tempdir(), "opendrift.csv")
+#' set.seed(1)
+#' # Made-up particle end points: 50 larvae released at one site
+#' od <- data.frame(origin_lat = 56.41, origin_lon = -5.49,
+#'                  final_lat = 56.41 + rnorm(50, 0, 0.02),
+#'                  final_lon = -5.49 + rnorm(50, 0, 0.03),
+#'                  status = "settled")
+#' write.csv(od, f, row.names = FALSE)
+#' cm <- parse_opendrift_connectivity(f, bin_deg = 0.02, verbose = FALSE)
+#' head(cm)
 parse_opendrift_connectivity <- function(opendrift_csv,
                                           bin_deg     = 0.05,
                                           status_col  = NULL,

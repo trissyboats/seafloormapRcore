@@ -75,8 +75,20 @@ exist, the deepest clean bin is used and quality is \code{"moderate"} or
 \code{"good"}.
 }
 \examples{
-\dontrun{
-adcp <- read_nortek_adcp("S104456A008_AWE_Melfort_merged.csv")
-print(adcp)
-}
+# A made-up export in the Signature CSV layout: velocity bins VelE_binN and
+# VelN_binN (m/s), GPS position and time.
+set.seed(1)
+n <- 60
+adcp_csv <- data.frame(
+  adcp_time_utc = format(as.POSIXct("2024-06-15 08:00", tz = "UTC") + 10 * (1:n)),
+  gps_lat = 56.41 + cumsum(rnorm(n, 0, 2e-5)),
+  gps_lon = -5.49 + cumsum(rnorm(n, 0, 2e-5)),
+  VelE_bin1 = rnorm(n, 0.20, 0.03), VelN_bin1 = rnorm(n, 0.10, 0.03),
+  VelE_bin2 = rnorm(n, 0.25, 0.03), VelN_bin2 = rnorm(n, 0.12, 0.03),
+  VelE_bin3 = rnorm(n, 0.30, 0.03), VelN_bin3 = rnorm(n, 0.15, 0.03)
+)
+f <- file.path(tempdir(), "signature.csv")
+write.csv(adcp_csv, f, row.names = FALSE)
+adcp <- read_nortek_adcp(f, spatial_res = 3, verbose = FALSE)
+head(adcp)
 }

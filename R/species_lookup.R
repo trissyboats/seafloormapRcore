@@ -16,3 +16,14 @@
   }
   f(species)
 }
+
+# A few functions take either a species key or a tolerance list. Returns the
+# key (used to cache Bayesian updates) and the list, if one was given.
+.resolve_species <- function(species) {
+  if (is.list(species)) {
+    nm  <- species$latin_name %||% "custom_species"
+    key <- tolower(gsub("[^A-Za-z0-9]+", "_", trimws(nm)))
+    return(list(key = key, tol = species))
+  }
+  list(key = species, tol = NULL)
+}

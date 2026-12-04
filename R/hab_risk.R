@@ -70,15 +70,16 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Manual data
-#' hab <- data.frame(lat=52.1, lon=-4.5, date="2022-07-15",
-#'                   genus="Alexandrium", toxin="PSP", closure_days=14)
-#' result <- score_hab_risk(result, hab_data=hab, species="ostrea_edulis")
+#' res <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+#' hab <- data.frame(lat = 56.41, lon = -5.48, date = "2022-07-15",
+#'                   genus = "Alexandrium", toxin = "PSP", closure_days = 14)
+#' res <- score_hab_risk(res, hab_data = hab, verbose = FALSE)
+#' table(res$hab_risk_class)
 #'
-#' # Live ICES fetch
-#' result <- score_hab_risk(result, fetch_live=TRUE,
-#'                          date_range=c("2015-01-01","2024-12-31"))
+#' # Needs internet access (ICES HAEDAT service):
+#' \dontrun{
+#' res <- score_hab_risk(res, fetch_live = TRUE,
+#'                       date_range = c("2015-01-01", "2024-12-31"))
 #' }
 score_hab_risk <- function(result,
                             hab_data      = NULL,

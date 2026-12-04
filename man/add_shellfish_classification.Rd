@@ -64,15 +64,13 @@ Unclassified or unmatched sites receive \code{shellfish_class = "Unclassified"}
 and a penalty of 0.70 (precautionary principle).
 }
 \examples{
+res   <- predict_suitability(example_survey, example_tolerances, contours = FALSE)
+areas <- data.frame(lat = 56.41, lon = -5.48, shellfish_class = "B")
+res <- add_shellfish_classification(res, classified_areas = areas,
+                                    verbose = FALSE)
+
+# Needs internet access:
 \dontrun{
-# Option 1: manual column already in data
-result <- add_shellfish_classification(result, class_col = "water_class")
-
-# Option 2: separate classified areas dataframe
-areas <- data.frame(lat = c(51.5), lon = c(-4.2), shellfish_class = c("B"))
-result <- add_shellfish_classification(result, classified_areas = areas)
-
-# Option 3: live fetch (internet required)
-result <- add_shellfish_classification(result, fetch_live = TRUE)
+res <- add_shellfish_classification(res, fetch_live = TRUE)
 }
 }

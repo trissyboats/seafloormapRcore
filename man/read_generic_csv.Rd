@@ -52,15 +52,13 @@ sidescan export, etc.) and maps its columns to the standard oystermapR
 variable names. Performs spatial averaging at a specified resolution.
 }
 \examples{
-\dontrun{
-# Lowrance BioBase export (automatic column matching)
-biobase <- read_generic_csv("biobase_export.csv")
-
-# With explicit column mapping
-probe <- read_generic_csv(
-  "ctd_data.csv",
-  col_map = c(lat="Lat", lon="Lon", temperature="Temp", salinity="Sal",
-              dissolved_oxygen="DO_mgl")
-)
-}
+f <- file.path(tempdir(), "probe.csv")
+write.csv(data.frame(Lat = example_survey$lat, Lon = example_survey$lon,
+                     Temp = example_survey$temperature,
+                     Sal = example_survey$salinity,
+                     date = example_survey$date), f, row.names = FALSE)
+probe <- read_generic_csv(f, col_map = c(lat = "Lat", lon = "Lon",
+                                         temperature = "Temp", salinity = "Sal"),
+                          min_obs = 1, verbose = FALSE)
+head(probe)
 }

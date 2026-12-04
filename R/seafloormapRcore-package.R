@@ -2,15 +2,15 @@
 #'
 #' @description
 #' `seafloormapRcore` provides the species-agnostic engine that powers the
-#' `seafloormapR` family of habitat-suitability packages — `oystermapR`,
+#' `seafloormapR` family of habitat-suitability packages -- `oystermapR`,
 #' `musselmapR`, `clammapR`, `scallopmapR`, and forthcoming siblings for
 #' barnacles, pen shells, reef-building polychaetes, seagrass, mangroves,
 #' kelp, corals, and more.
 #'
 #' Each species package supplies its own tolerance lookup table and a thin
-#' `predict_<species>()` wrapper. The heavy lifting — exclusion checks,
+#' `predict_<species>()` wrapper. The heavy lifting -- exclusion checks,
 #' rank-reciprocal weighted scoring, seasonal overrides, Bayesian tolerance updating,
-#' wave/sediment/dispersal modules, validation, GeoTIFF export — lives here.
+#' wave/sediment/dispersal modules, validation, GeoTIFF export -- lives here.
 #'
 #' Users normally do not call `seafloormapRcore` directly. Use the species
 #' package matching your taxon, or `SeafloorSpeciesmapR` for cross-species

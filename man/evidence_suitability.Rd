@@ -27,7 +27,7 @@ evidence_suitability(
 
 \item{confidence}{Optional numeric vector of per-location confidence, e.g.
 from \code{\link[=confidence_score]{confidence_score()}}. Locations below \code{confidence_floor} are
-classified \code{"Insufficient data"} rather than given a class — an
+classified \code{"Insufficient data"} rather than given a class -- an
 uncertain location should not be handed a label it cannot support. The
 continuous score is still returned for every location.}
 
@@ -41,7 +41,7 @@ continuous score is still returned for every location.}
 
 \item{observed}{Optional character vector of tolerance-spec variables the
 survey observed, for coverage. Defaults to the published layers found in
-\code{df}, which is right only if every observed variable was also scorable —
+\code{df}, which is right only if every observed variable was also scorable --
 pass it explicitly when a variable was measured but could not be scored.}
 
 \item{attempted_failed}{Passed to \code{\link[=evidence_coverage]{evidence_coverage()}}.}

@@ -47,10 +47,14 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' bathy <- read_soundings_xyz("kames_bay_soundings.xyz")
-#' survey <- merge_sensor_data(adcp = adcp_data, bathy = bathy)
-#' }
+#' f <- file.path(tempdir(), "soundings.xyz")
+#' xyz <- data.frame(lon = rep(example_survey$lon, 3) + rnorm(192, 0, 1e-5),
+#'                   lat = rep(example_survey$lat, 3) + rnorm(192, 0, 1e-5),
+#'                   depth = rep(example_survey$depth, 3))
+#' writeLines("# lon lat depth", f)
+#' write.table(xyz, f, row.names = FALSE, col.names = FALSE, append = TRUE)
+#' bathy <- read_soundings_xyz(f, min_soundings = 1, verbose = FALSE)
+#' head(bathy)
 read_soundings_xyz <- function(file,
                                lon_col        = NULL,
                                lat_col        = NULL,
@@ -278,11 +282,13 @@ read_soundings_xyz <- function(file,
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' bathy_df   <- read_sonar_tif("kames_bay_bathy.tif",    type = "bathy")
-#' sidescan_df <- read_sonar_tif("kames_bay_sidescan.tif", type = "sidescan")
-#' survey <- merge_sensor_data(bathy = bathy_df, sidescan = sidescan_df, adcp = adcp_df)
-#' }
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = -5.50, xmax = -5.47,
+#'                  ymin = 56.40, ymax = 56.42, crs = "EPSG:4326",
+#'                  vals = seq(2, 25, length.out = 400))
+#' f <- file.path(tempdir(), "bathy.tif")
+#' terra::writeRaster(r, f, overwrite = TRUE)
+#' bathy <- read_sonar_tif(f, type = "bathy", verbose = FALSE)
+#' head(bathy)
 read_sonar_tif <- function(file,
                            type           = c("bathy", "sidescan"),
                            spatial_res    = 4L,

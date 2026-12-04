@@ -63,20 +63,9 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Auto method -- kriging for dense variables, IDW for sparse
-#' grid <- interpolate_survey(survey, resolution_m = 100)
-#' result <- predict_oyster(grid, "ostrea_edulis")
-#'
-#' # Force IDW (fast, no gstat needed)
-#' grid <- interpolate_survey(survey, resolution_m = 200, method = "idw")
-#'
-#' # Inspect which method was used per variable
-#' unique(grid$interp_method_temperature)
-#'
-#' # Kriging variance -- high values = uncertain interpolation
-#' hist(grid$krige_var_temperature)
-#' }
+#' grid <- interpolate_survey(example_survey, vars = c("temperature", "salinity"),
+#'                            resolution_m = 200, method = "idw", verbose = FALSE)
+#' head(grid)
 interpolate_survey <- function(survey,
                                 vars           = NULL,
                                 resolution_m   = 100,
