@@ -3,6 +3,9 @@
 0 errors | 0 warnings | 1 note
 
 * This is a new submission.
+* Possibly misspelled words in DESCRIPTION: "JONSWAP" (the Joint North Sea
+  Wave Project wave spectrum), "sessile" / "Sessile" (organisms fixed to the
+  seabed) and "et al." (in the Roberts et al. citation) are spelled correctly.
 
 ## Test environments
 
@@ -11,7 +14,7 @@
   0 errors, 0 warnings. Three notes come from this machine only: suggested
   package 'oce' not installed, no network clock, and the macOS HTML checker
   not recognising HTML5.
-- win-builder, R-release: pending
+- win-builder, R 4.6.2 (2026-10-29 ucrt): 1 NOTE (new submission; see below)
 - win-builder, R-devel: pending
 
 ## Submission notes
