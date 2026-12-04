@@ -6,6 +6,8 @@
 * Possibly misspelled words in DESCRIPTION: "JONSWAP" (the Joint North Sea
   Wave Project wave spectrum), "sessile" / "Sessile" (organisms fixed to the
   seabed) and "et al." (in the Roberts et al. citation) are spelled correctly.
+* The win-builder runs reported the GitHub URLs as 404 because the
+  repository was still private; it is now public and both URLs resolve.
 
 ## Test environments
 
@@ -15,7 +17,7 @@
   package 'oce' not installed, no network clock, and the macOS HTML checker
   not recognising HTML5.
 - win-builder, R 4.6.2 (2026-10-29 ucrt): 1 NOTE (new submission; see below)
-- win-builder, R-devel: pending
+- win-builder, R Under development (2026-11-17 r90926 ucrt): 1 NOTE (new submission; see below)
 
 ## Submission notes
 
