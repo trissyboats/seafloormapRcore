@@ -22,7 +22,7 @@
 #' (default 0.001 approx. 111 m). Cells not present in all seasons are flagged in
 #' `n_seasons_present`.
 #'
-#' @param surveys Named list of dataframes from [predict_oyster()]. Each must
+#' @param surveys Named list of dataframes from `oystermapR::predict_oyster()`. Each must
 #'   have `lat`, `lon`, and `suitability` columns. Names are used as season
 #'   labels (e.g. `list(spring = r1, summer = r2, autumn = r3)`).
 #' @param method Character. One of `"min"`, `"mean"`, `"prob"` (default `"min"`).

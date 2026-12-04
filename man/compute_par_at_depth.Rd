@@ -22,3 +22,6 @@ Beer-Lambert decay: \code{PAR(z) = PAR(0) * exp(-Kd * z)}. Depths >0 mean below
 surface; emerged points (negative depth in our seafloormapR convention)
 return surface-PAR unchanged.
 }
+\examples{
+compute_par_at_depth(par_surface = 40, depth_m = c(1, 5, 10), kd = 0.2)
+}

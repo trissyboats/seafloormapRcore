@@ -79,7 +79,7 @@
 #' They are deliberately kept separate from the suitability score -- a High
 #' suitability site with High disease risk is a meaningful regulatory red flag.
 #'
-#' @param result Dataframe from [predict_oyster()] with `lat`, `lon`, and
+#' @param result Dataframe from `oystermapR::predict_oyster()` with `lat`, `lon`, and
 #'   environmental variable columns.
 #' @param species Character. `"ostrea_edulis"` (Bonamia risk) or
 #'   `"magallana_gigas"` (OsHV-1 risk).

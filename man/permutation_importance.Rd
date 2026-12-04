@@ -15,10 +15,10 @@ permutation_importance(
 )
 }
 \arguments{
-\item{predicted}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} with \code{lat}, \code{lon},
+\item{predicted}{Dataframe from \code{oystermapR::predict_oyster()} with \code{lat}, \code{lon},
 \code{suitability}, and per-variable score columns (e.g. \code{score_temperature},
 \code{score_salinity}). The function uses the per-variable component scores
-already computed by \code{\link[=predict_oyster]{predict_oyster()}}.}
+already computed by \code{oystermapR::predict_oyster()}.}
 
 \item{records}{Dataframe of presence/absence records (same format as
 \code{\link[=validate_against_records]{validate_against_records()}}).}

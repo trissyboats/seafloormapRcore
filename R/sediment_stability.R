@@ -64,7 +64,7 @@
 #' stress. Grain size improves accuracy but can be estimated from the
 #' substrate type column if not directly measured.
 #'
-#' @param result Dataframe from [predict_oyster()]. Must contain `lat`, `lon`.
+#' @param result Dataframe from `oystermapR::predict_oyster()`. Must contain `lat`, `lon`.
 #'   Key optional columns (column names configurable via arguments):
 #'   - `current_ms`: depth-averaged current speed (m/s)
 #'   - `wave_hs_m`: significant wave height (m) -- from `score_wave_exposure()`

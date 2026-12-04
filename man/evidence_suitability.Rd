@@ -62,3 +62,25 @@ The split of labour is deliberate: the existing scoring curves supply the
 per-variable scores, and this supplies only the weights. Curve shapes are
 where site-specific judgement legitimately lives and are unchanged.
 }
+\examples{
+tol <- list(
+  latin_name = "Exemplum exemplum",
+  exclusions = list(temperature = list(min = 2, max = 26)),
+  scored = list(
+    temperature = list(rank = 1, type = "optimal_range",
+                       optimal_min = 12, optimal_max = 20,
+                       acceptable_min = 5, acceptable_max = 26),
+    salinity    = list(rank = 2, type = "optimal_range",
+                       optimal_min = 25, optimal_max = 35,
+                       acceptable_min = 15, acceptable_max = 40)
+  ),
+  seasonal_overrides = list()
+)
+survey <- data.frame(lat = 50.3, lon = -4.1,
+                     temperature = c(10, 15, 22, 25),
+                     salinity    = c(20, 30, 33, 38))
+scored <- score_locations(check_exclusions(survey, tol), tol)
+res <- evidence_suitability(scored, tol,
+                            reliability = c(temperature = 0.9, salinity = 0.5))
+res[, c("temperature", "salinity", "suitability", "suitability_class")]
+}

@@ -15,7 +15,7 @@ sensitivity_analysis(
 )
 }
 \arguments{
-\item{predicted}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} containing \code{lat}, \code{lon},
+\item{predicted}{Dataframe from \code{oystermapR::predict_oyster()} containing \code{lat}, \code{lon},
 \code{suitability}, and per-variable score/weight columns.}
 
 \item{species}{Character. Species key (e.g. \code{"ostrea_edulis"}). Used to

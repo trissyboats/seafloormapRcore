@@ -7,7 +7,7 @@
 score_settlement(survey, species = "ostrea_edulis", verbose = TRUE)
 }
 \arguments{
-\item{survey}{Dataframe of survey measurements. Same format as \code{\link[=predict_oyster]{predict_oyster()}}.}
+\item{survey}{Dataframe of survey measurements. Same format as \code{oystermapR::predict_oyster()}.}
 
 \item{species}{Character. One of \code{"ostrea_edulis"} or \code{"magallana_gigas"}.}
 
@@ -26,7 +26,7 @@ sensitive to turbidity, require minimum current flow for delivery, and need
 hard substrate for attachment.
 
 The output can be compared directly against the adult suitability score from
-\code{\link[=predict_oyster]{predict_oyster()}} to distinguish "good adult habitat" from "likely natural
+\code{oystermapR::predict_oyster()} to distinguish "good adult habitat" from "likely natural
 recruitment site."
 }
 \examples{

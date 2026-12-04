@@ -30,8 +30,8 @@
 #' with one result dataframe per scenario, plus a comparison summary and a
 #' `suitability_delta` column (projected minus baseline) for each.
 #'
-#' @param result Dataframe from [predict_oyster()] (the baseline).
-#' @param tolerances Species tolerance list from [get_species_tolerances()].
+#' @param result Dataframe from `oystermapR::predict_oyster()` (the baseline).
+#' @param tolerances Species tolerance list from `get_species_tolerances()`.
 #' @param scenarios Character vector of built-in scenario names, or NULL to
 #'   use `custom_deltas` only. Built-in: `"rcp26"`, `"rcp45"`, `"rcp85"`.
 #'   Default: all three.
@@ -209,7 +209,7 @@ project_suitability <- function(result,
 #' the most robust sites for long-term restoration or aquaculture investment.
 #'
 #' @param projections Named list returned by [project_suitability()].
-#' @param baseline Dataframe from [predict_oyster()] (the baseline result).
+#' @param baseline Dataframe from `oystermapR::predict_oyster()` (the baseline result).
 #' @param min_class Character. Minimum suitability class required in all
 #'   scenarios. One of `"High"`, `"Moderate"`, `"Low"` (default `"Moderate"`).
 #'

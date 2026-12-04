@@ -58,7 +58,7 @@
 #' - Both absent: wave exposure is estimated from depth alone (coarse proxy;
 #'   a warning is issued).
 #'
-#' @param result Dataframe from [predict_oyster()]. Must contain `lat`, `lon`.
+#' @param result Dataframe from `oystermapR::predict_oyster()`. Must contain `lat`, `lon`.
 #'   Optional columns used if present: `depth_m`, `fetch_km`, `wave_height_m`.
 #' @param fetch_col Character. Name of a column in `result` containing fetch
 #'   values in km. Alternative to supplying a scalar `fetch_km`.
@@ -248,6 +248,10 @@ score_wave_exposure <- function(result,
 #' @param step_km Numeric. Ray step size (default 1 km).
 #'
 #' @return Numeric. Estimated fetch in km.
+#' @examples
+#' # Without coastline polygons every bearing is open water, so fetch is
+#' # capped at max_fetch_km.
+#' estimate_fetch(lat = 56.5, lon = -5.4, bearing_deg = c(0, 90, 180, 270))
 #' @export
 estimate_fetch <- function(lat, lon, bearing_deg,
                             land_polygons  = NULL,

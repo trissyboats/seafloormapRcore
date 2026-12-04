@@ -21,3 +21,10 @@ reads in greyscale and with common colour-vision deficiencies.
 The file is automatically applied when its name matches the \code{.tif} -- no
 manual styling needed in QGIS.
 }
+\examples{
+r <- terra::rast(nrows = 5, ncols = 5, vals = seq(0, 1, length.out = 25))
+tif <- tempfile(fileext = ".tif")
+terra::writeRaster(r, tif)
+qml <- export_qml_style(tif)
+file.exists(qml)
+}

@@ -617,7 +617,7 @@ stack_surveys <- function(..., spatial_res = 4L, verbose = TRUE) {
 #' @description
 #' Takes any number of sensor dataframes (from [read_nortek_adcp()],
 #' [read_generic_csv()], or custom sources) and merges them spatially into a
-#' single table ready for [predict_oyster()].
+#' single table ready for `oystermapR::predict_oyster()`.
 #'
 #' Each dataset is first rounded to a common spatial resolution grid. Datasets
 #' are then joined using the grid cell key -- cells that exist in multiple
@@ -648,7 +648,7 @@ stack_surveys <- function(..., spatial_res = 4L, verbose = TRUE) {
 #'
 #' @return A single dataframe with all oystermapR-compatible columns populated
 #'   from their respective sensor sources. Columns that weren't available from
-#'   any sensor will be absent from the result -- [predict_oyster()] handles
+#'   any sensor will be absent from the result -- `oystermapR::predict_oyster()` handles
 #'   missing columns gracefully.
 #'
 #' @export

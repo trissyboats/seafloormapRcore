@@ -37,3 +37,12 @@ timestamps without an offset are read.}
 surface stood \strong{above} your reference level on the survey date (negative if
 below it). Negative reduced depths (ground above the reference) are kept.
 }
+\examples{
+survey <- data.frame(
+  depth = c(5, 5, 5),
+  date  = c("2026-06-01 09:00", "2026-06-01 15:00", "2026-07-15 10:00")
+)
+levels <- data.frame(date = c("2026-06-01", "2026-07-15"),
+                     offset_m = c(0.40, -0.25))
+apply_water_level(survey, levels)
+}

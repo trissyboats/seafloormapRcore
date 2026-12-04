@@ -62,3 +62,15 @@ is the intended behaviour — such a variable carries no information about
 reports coverage separately. A zero weight means "did not discriminate
 here", never "does not matter".
 }
+\examples{
+set.seed(1)
+tol <- list(latin_name = "Exemplum exemplum",
+            scored = list(depth = list(rank = 1), slope = list(rank = 2),
+                          bpi = list(rank = 3)))
+scores <- data.frame(depth = runif(200), slope = runif(200),
+                     bpi = rep(0.8, 200))   # no spread: takes no weight
+ew <- evidence_weights(scores,
+                       reliability = c(depth = 0.9, slope = 0.6, bpi = 0.8),
+                       tolerances  = tol)
+ew$weights
+}

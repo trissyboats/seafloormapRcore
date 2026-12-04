@@ -13,7 +13,7 @@ score_economic_viability(
 }
 \arguments{
 \item{result}{Dataframe from \code{\link[=assess_gear_feasibility]{assess_gear_feasibility()}} (which itself
-requires \code{\link[=predict_oyster]{predict_oyster()}} output). Optionally also run
+requires \code{oystermapR::predict_oyster()} output). Optionally also run
 \code{\link[=analyse_connectivity]{analyse_connectivity()}} first to enable area scoring.}
 
 \item{harbours}{Dataframe or NULL. Known harbour/landing locations with
@@ -38,7 +38,7 @@ development.
 
 The index weighs four components:
 \enumerate{
-\item \strong{Ecological suitability} (40\%) -- from \code{\link[=predict_oyster]{predict_oyster()}}
+\item \strong{Ecological suitability} (40\%) -- from \code{oystermapR::predict_oyster()}
 \item \strong{Gear feasibility} (25\%) -- best gear score from \code{\link[=assess_gear_feasibility]{assess_gear_feasibility()}}
 \item \strong{Accessible patch area} (20\%) -- log-scaled area of connected suitable
 habitat (from \code{\link[=analyse_connectivity]{analyse_connectivity()}} if available)

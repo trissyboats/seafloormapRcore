@@ -14,7 +14,7 @@ validate_against_records(
 )
 }
 \arguments{
-\item{predicted}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} containing \code{lat}, \code{lon},
+\item{predicted}{Dataframe from \code{oystermapR::predict_oyster()} containing \code{lat}, \code{lon},
 and \code{suitability} columns.}
 
 \item{records}{Dataframe of known presence/absence records. Must contain:
@@ -53,7 +53,7 @@ A named list:
 }
 }
 \description{
-Compares the suitability scores from \code{\link[=predict_oyster]{predict_oyster()}} against a
+Compares the suitability scores from \code{oystermapR::predict_oyster()} against a
 presence/absence dataset to quantify how well the model discriminates
 between occupied and unoccupied habitat. Useful for assessing whether the
 rank-weighted scoring produces ecologically defensible outputs before using

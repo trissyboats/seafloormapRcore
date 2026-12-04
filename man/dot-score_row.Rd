@@ -9,7 +9,7 @@
 \arguments{
 \item{row}{Named list or single-row dataframe slice.}
 
-\item{tolerances}{Species tolerance list from \code{\link[=get_species_tolerances]{get_species_tolerances()}}.}
+\item{tolerances}{Species tolerance list from \code{get_species_tolerances()}.}
 }
 \value{
 List: \code{score}, \code{variable_scores}, \code{variable_weights}, \code{limiting_factors}.

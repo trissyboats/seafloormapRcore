@@ -13,7 +13,7 @@ analyse_connectivity(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} with \code{lat}, \code{lon},
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()} with \code{lat}, \code{lon},
 \code{suitability}, and \code{suitability_class} columns.}
 
 \item{min_suitability}{Numeric. Minimum suitability score for a cell to be

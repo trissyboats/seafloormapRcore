@@ -16,7 +16,7 @@ spatial_block_cv(
 )
 }
 \arguments{
-\item{predicted}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} containing \code{lat}, \code{lon},
+\item{predicted}{Dataframe from \code{oystermapR::predict_oyster()} containing \code{lat}, \code{lon},
 \code{suitability}.}
 
 \item{records}{Dataframe of known presence/absence records. Must contain

@@ -8,7 +8,7 @@ evidence_coverage(tolerances, observed, attempted_failed = NULL)
 }
 \arguments{
 \item{tolerances}{A species tolerance list (see
-\code{\link[=get_species_tolerances]{get_species_tolerances()}} in any sibling package).}
+\code{get_species_tolerances()} in any sibling package).}
 
 \item{observed}{Character vector of tolerance-spec variable names the
 survey observed. Names not present in the spec are ignored with a

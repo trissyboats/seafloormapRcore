@@ -15,7 +15,7 @@ score_anthropogenic_disturbance(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}}. Must contain \code{lat}, \code{lon}.}
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()}. Must contain \code{lat}, \code{lon}.}
 
 \item{trawling_data}{Dataframe of ICES VMS SAR data (see Details), or NULL.}
 

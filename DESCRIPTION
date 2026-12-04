@@ -5,20 +5,17 @@ Authors@R:
     person("T", "Tucker", email = "tristantucker48@gmail.com",
            role = c("aut", "cre"),
            comment = c(ORCID = "0009-0008-5190-6423"))
-Description: Species-agnostic engine powering the seafloormapR family
-    (oystermapR, musselmapR, clammapR, scallopmapR, and forthcoming
-    sibling packages for barnacles, pen shells, reef-building
-    polychaetes, seagrass, mangroves, salt marsh, kelp, tunicates,
-    tropical corals, cold-water corals, glass sponges, and bryozoan
-    reefs). Provides rank-reciprocal weighted suitability scoring, seasonal
-    overrides, Bayesian tolerance updating, wave-exposure (JONSWAP)
-    and sediment-stability (Shields) modules, larval dispersal and
-    connectivity, predation/disease/HAB/anthropogenic risk overlays,
-    spatial block cross-validation (Roberts et al., 2017,
-    <doi:10.1111/ecog.02881>), permutation variable importance, sensor
-    ingest (ADCP, CTD, sidescan, sonar), and GeoTIFF + QGIS export.
-    Species packages supply tolerance tables; this engine takes them as
-    input via predict_suitability().
+Description: Species-agnostic engine for habitat suitability mapping of
+    sessile marine species from survey data. Scores locations against a
+    species tolerance table using hard exclusions and rank-weighted or
+    evidence-weighted variable scores, with seasonal overrides and Bayesian
+    tolerance updating. Includes wave-exposure (JONSWAP) and
+    sediment-stability (Shields) modules, larval connectivity, risk
+    overlays, spatial block cross-validation (Roberts et al., 2017,
+    <doi:10.1111/ecog.02881>), permutation variable importance, readers
+    for current-profiler, conductivity-temperature-depth and sounding data,
+    tide reduction, and 'GeoTIFF' and 'QGIS' export. Tolerance tables are
+    supplied by separate species packages.
 License: GPL (>= 3)
 Copyright: See inst/COPYRIGHTS for the tide gauge constants, adapted from
     TICON-4 (CC BY 4.0).

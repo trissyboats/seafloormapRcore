@@ -12,7 +12,7 @@ column names (see \strong{Column Naming} below). Any exclusion factor for
 which no column is present is silently skipped with a warning.}
 
 \item{tolerances}{A species tolerance list as returned by
-\code{\link[=get_species_tolerances]{get_species_tolerances()}}.}
+\code{get_species_tolerances()}.}
 }
 \value{
 The input dataframe with two additional columns:
@@ -54,10 +54,16 @@ The function recognises these column names (case-insensitive):\tabular{ll}{
 }
 
 \examples{
-tol <- get_species_tolerances("ostrea_edulis")
+# A minimal tolerance list; species packages supply full ones via
+# their own get_species_tolerances().
+tol <- list(exclusions = list(
+  temperature      = list(min = 2, max = 28),
+  salinity         = list(min = 15, max = 40),
+  dissolved_oxygen = list(min = 3)
+))
 df <- data.frame(
-  lat = 51.5, lon = -2.5,
-  temperature = 8, salinity = 28, dissolved_oxygen = 7
+  lat = c(51.5, 51.6), lon = c(-2.5, -2.6),
+  temperature = c(8, 30), salinity = c(28, 33), dissolved_oxygen = c(7, 6)
 )
 check_exclusions(df, tol)
 }

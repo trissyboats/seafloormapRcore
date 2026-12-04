@@ -76,6 +76,8 @@ compute_kd_from_chla <- function(chla_ug_l, cdom_m = 0) {
 #' @param depth_m Numeric vector. Depth below surface in metres (positive).
 #' @param kd Numeric vector. Diffuse attenuation coefficient `Kd` in m^-1.
 #' @return Numeric vector. PAR at depth, same units as `par_surface`.
+#' @examples
+#' compute_par_at_depth(par_surface = 40, depth_m = c(1, 5, 10), kd = 0.2)
 #' @export
 compute_par_at_depth <- function(par_surface, depth_m, kd) {
   z <- pmax(depth_m, 0)
@@ -101,6 +103,12 @@ compute_par_at_depth <- function(par_surface, depth_m, kd) {
 #'   or `chl_a`, plus `depth`.
 #' @param tolerances Tolerance list with a `scored$par` entry.
 #' @return Numeric vector \[0, 1\] of per-row PAR scores.
+#' @examples
+#' tol <- list(scored = list(par = list(rank = 1, compensation_min = 3,
+#'                                     optimal_min = 10, optimal_max = 40,
+#'                                     saturation_max = 60)))
+#' survey <- data.frame(depth = c(1, 5, 15), par_surface = 40, kd = 0.25)
+#' score_par(survey, tol)
 #' @export
 score_par <- function(df, tolerances) {
   par_def <- tolerances$scored$par
@@ -173,6 +181,12 @@ score_par <- function(df, tolerances) {
 #' @param tolerances Tolerance list with a `scored$tidal_inundation` entry.
 #' @param tidal_range_m Numeric. Local tidal range (default 1.5 m).
 #' @return Numeric vector \[0, 1\] of inundation scores.
+#' @examples
+#' tol <- list(scored = list(tidal_inundation = list(
+#'   optimal_min = 0.3, optimal_max = 0.6,
+#'   acceptable_min = 0.1, acceptable_max = 0.9)))
+#' marsh <- data.frame(elevation_msl_m = c(-1, 0, 0.6, 1.2))
+#' score_tidal_inundation(marsh, tol, tidal_range_m = 2)
 #' @export
 score_tidal_inundation <- function(df, tolerances, tidal_range_m = 1.5) {
   td <- tolerances$scored$tidal_inundation

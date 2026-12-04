@@ -24,7 +24,7 @@ Invisibly: the loaded tolerance list.
 }
 \description{
 Reads a previously saved \code{.rds} file (from \code{\link[=save_tolerance_update]{save_tolerance_update()}}) and
-restores it into the session cache. Subsequent calls to \code{\link[=predict_oyster]{predict_oyster()}}
+restores it into the session cache. Subsequent calls to \code{oystermapR::predict_oyster()}
 and \code{\link[=score_locations]{score_locations()}} will automatically use the loaded parameters.
 }
 \examples{

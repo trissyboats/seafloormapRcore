@@ -22,7 +22,7 @@
 #' using a fast union-find (disjoint set) algorithm -- no external graph
 #' packages required.
 #'
-#' @param result Dataframe from [predict_oyster()] with `lat`, `lon`,
+#' @param result Dataframe from `oystermapR::predict_oyster()` with `lat`, `lon`,
 #'   `suitability`, and `suitability_class` columns.
 #' @param min_suitability Numeric. Minimum suitability score for a cell to be
 #'   included in the connectivity analysis (default 0.5, i.e. Moderate+).

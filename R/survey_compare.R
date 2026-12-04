@@ -21,7 +21,7 @@
 #'   consecutive pair shows mean score difference and fraction of cells
 #'   that improved, degraded, or were stable).
 #'
-#' @param surveys Named list of dataframes from [predict_oyster()]. Names
+#' @param surveys Named list of dataframes from `oystermapR::predict_oyster()`. Names
 #'   should be meaningful labels (e.g. survey year or site name).
 #' @param cell_deg Numeric. Spatial rounding tolerance in decimal degrees for
 #'   matching cells across surveys (default 0.001 approx. 111 m).

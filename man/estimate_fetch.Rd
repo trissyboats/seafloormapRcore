@@ -36,3 +36,8 @@ from a point in a given direction, up to \code{max_fetch_km}. This is a
 lightweight GIS-free approximation -- for precise fetch, use QGIS or
 the \code{fetchR} R package.
 }
+\examples{
+# Without coastline polygons every bearing is open water, so fetch is
+# capped at max_fetch_km.
+estimate_fetch(lat = 56.5, lon = -5.4, bearing_deg = c(0, 90, 180, 270))
+}

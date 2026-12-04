@@ -14,7 +14,7 @@ add_shellfish_classification(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} or \code{\link[=score_locations]{score_locations()}}.
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()} or \code{\link[=score_locations]{score_locations()}}.
 Must contain \code{lat} and \code{lon}.}
 
 \item{class_col}{Character. Name of an existing column in \code{result} containing

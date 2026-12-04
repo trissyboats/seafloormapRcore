@@ -52,9 +52,11 @@
 #' @export
 #' @examples
 #' \dontrun{
+#' # Use your own free Copernicus Marine account. Keep the login out of
+#' # scripts: put CMEMS_USERNAME and CMEMS_PASSWORD in ~/.Renviron.
 #' seafloormap_live_config(
-#'   cmems_user     = "myusername",
-#'   cmems_password = "mypassword"
+#'   cmems_user     = Sys.getenv("CMEMS_USERNAME"),
+#'   cmems_password = Sys.getenv("CMEMS_PASSWORD")
 #' )
 #' # Then use fetch_live = TRUE in any supporting function
 #' score_hab_risk(result, species = "ostrea_edulis", fetch_live = TRUE)
@@ -578,7 +580,7 @@ fetch_live_environmental_data <- function(survey,
     cli::cli_abort(c(
       "CMEMS credentials not set.",
       "i" = "Run {.code seafloormap_live_config(cmems_user='...', cmems_password='...')} first.",
-      "i" = "Register free at {.url https://marine.copernicus.eu}"
+      "i" = "Each user needs their own free account: {.url https://data.marine.copernicus.eu/register}"
     ))
 
   if (.cmems_python_available()) {

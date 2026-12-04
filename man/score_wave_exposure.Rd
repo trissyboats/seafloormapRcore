@@ -16,7 +16,7 @@ score_wave_exposure(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}}. Must contain \code{lat}, \code{lon}.
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()}. Must contain \code{lat}, \code{lon}.
 Optional columns used if present: \code{depth_m}, \code{fetch_km}, \code{wave_height_m}.}
 
 \item{fetch_col}{Character. Name of a column in \code{result} containing fetch

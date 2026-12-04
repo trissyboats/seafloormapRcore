@@ -7,7 +7,7 @@
 .apply_bayesian_update(tols, species)
 }
 \arguments{
-\item{tols}{Tolerance list from \code{\link[=get_species_tolerances]{get_species_tolerances()}}.}
+\item{tols}{Tolerance list from \code{get_species_tolerances()}.}
 
 \item{species}{Character. Species key.}
 }
@@ -15,7 +15,7 @@
 Updated tolerance list (or unchanged if no cache entry found).
 }
 \description{
-Called internally by \code{\link[=get_species_tolerances]{get_species_tolerances()}} and \code{\link[=predict_oyster]{predict_oyster()}} to
+Called internally by \code{get_species_tolerances()} and \code{oystermapR::predict_oyster()} to
 transparently substitute updated parameters when a Bayesian update exists
 for a species in the session cache. End users rarely need to call this
 directly.

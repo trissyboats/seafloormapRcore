@@ -109,10 +109,13 @@ NULL
   if (is.na(x) || x == "") return(params$scores[["unknown"]] %||% 0.5)
   x_lower   <- tolower(trimws(x))
   score_map <- setNames(params$scores, tolower(names(params$scores)))
-  if (x_lower %in% names(score_map)) return(unname(score_map[x_lower]))
+  # `[[` rather than `[`: some species packages store the score map as a
+  # list, and `[` on a list returns a list, which turned the whole row's
+  # score vector into a list ("non-numeric argument to binary operator").
+  if (x_lower %in% names(score_map)) return(as.numeric(score_map[[x_lower]]))
   match_idx <- grep(x_lower, names(score_map), fixed = TRUE)
-  if (length(match_idx) > 0) return(unname(score_map[match_idx[1]]))
-  score_map[["unknown"]] %||% 0.5
+  if (length(match_idx) > 0) return(as.numeric(score_map[[match_idx[1]]]))
+  as.numeric(score_map[["unknown"]] %||% 0.5)
 }
 
 
@@ -125,7 +128,7 @@ NULL
 #' weight is excluded from the denominator.
 #'
 #' @param row Named list or single-row dataframe slice.
-#' @param tolerances Species tolerance list from [get_species_tolerances()].
+#' @param tolerances Species tolerance list from `get_species_tolerances()`.
 #' @return List: `score`, `variable_scores`, `variable_weights`, `limiting_factors`.
 #' @keywords internal
 .score_row <- function(row, tolerances) {
@@ -483,7 +486,7 @@ NULL
 #' the score at each location.
 #'
 #' @param df A dataframe processed by [check_exclusions()].
-#' @param tolerances Species tolerance list from [get_species_tolerances()].
+#' @param tolerances Species tolerance list from `get_species_tolerances()`.
 #' @param verbose Logical. Print per-variable scoring summary (default `FALSE`).
 #'
 #' @return The input dataframe with additional columns:
@@ -493,6 +496,23 @@ NULL
 #'     the score (NA if all variables score >= 0.65)
 #'   - `score_<variable>`: one column per scored variable present in the data
 #'
+#' @examples
+#' tol <- list(
+#'   latin_name = "Exemplum exemplum",
+#'   exclusions = list(temperature = list(min = 2, max = 26)),
+#'   scored = list(
+#'     temperature = list(rank = 1, type = "optimal_range",
+#'                        optimal_min = 12, optimal_max = 20,
+#'                        acceptable_min = 5, acceptable_max = 26),
+#'     salinity    = list(rank = 2, type = "optimal_range",
+#'                        optimal_min = 25, optimal_max = 35,
+#'                        acceptable_min = 15, acceptable_max = 40)
+#'   ),
+#'   seasonal_overrides = list()
+#' )
+#' survey <- data.frame(lat = 50.3, lon = -4.1, temperature = c(15, 23, 28),
+#'                      salinity = 33)
+#' score_locations(check_exclusions(survey, tol), tol)
 #' @export
 score_locations <- function(df, tolerances, verbose = FALSE) {
 
@@ -603,8 +623,8 @@ score_locations <- function(df, tolerances, verbose = FALSE) {
 #' and the value is the 1-sigma absolute error (same units as the variable).
 #' Any variable not listed defaults to 2% of its observed value.
 #'
-#' @param result Dataframe returned by [predict_oyster()].
-#' @param tolerances Species tolerance list from [get_species_tolerances()].
+#' @param result Dataframe returned by `oystermapR::predict_oyster()`.
+#' @param tolerances Species tolerance list from `get_species_tolerances()`.
 #' @param n_boot Integer. Number of bootstrap resamples (default 200).
 #' @param uncertainty Named numeric vector. 1-sigma measurement errors by
 #'   variable name (e.g. `c(temperature = 0.2, salinity = 0.5)`).

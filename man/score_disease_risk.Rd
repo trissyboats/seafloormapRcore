@@ -15,7 +15,7 @@ score_disease_risk(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} with \code{lat}, \code{lon}, and
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()} with \code{lat}, \code{lon}, and
 environmental variable columns.}
 
 \item{species}{Character. \code{"ostrea_edulis"} (Bonamia risk) or

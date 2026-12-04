@@ -14,7 +14,7 @@ score_predation_risk(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} with \code{lat}, \code{lon}, and
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()} with \code{lat}, \code{lon}, and
 optionally \code{depth_m} and \code{substrate} columns.}
 
 \item{predator_data}{Dataframe of predator records (see Details), or NULL.}

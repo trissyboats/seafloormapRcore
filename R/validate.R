@@ -13,7 +13,7 @@
 #' Validate suitability predictions against known presence/absence records
 #'
 #' @description
-#' Compares the suitability scores from [predict_oyster()] against a
+#' Compares the suitability scores from `oystermapR::predict_oyster()` against a
 #' presence/absence dataset to quantify how well the model discriminates
 #' between occupied and unoccupied habitat. Useful for assessing whether the
 #' rank-weighted scoring produces ecologically defensible outputs before using
@@ -35,7 +35,7 @@
 #' - **TSS** (True Skill Statistic = sensitivity + specificity - 1): values
 #'   above 0.4 generally indicate useful predictive skill.
 #'
-#' @param predicted Dataframe from [predict_oyster()] containing `lat`, `lon`,
+#' @param predicted Dataframe from `oystermapR::predict_oyster()` containing `lat`, `lon`,
 #'   and `suitability` columns.
 #' @param records Dataframe of known presence/absence records. Must contain:
 #'   - Coordinate columns (`lat`/`lon` or equivalents)
@@ -290,7 +290,7 @@ validate_against_records <- function(predicted,
 #' it uses the spatial heterogeneity in the existing `predicted` suitability
 #' surface to estimate out-of-block performance.
 #'
-#' @param predicted Dataframe from [predict_oyster()] containing `lat`, `lon`,
+#' @param predicted Dataframe from `oystermapR::predict_oyster()` containing `lat`, `lon`,
 #'   `suitability`.
 #' @param records Dataframe of known presence/absence records. Must contain
 #'   `lat`, `lon`, and a presence/absence column.

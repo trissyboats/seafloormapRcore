@@ -1,0 +1,13 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "seafloormapRcore: Shared Engine for Sessile Marine Species Habitat Suitability Mapping",
+  author  = person("T", "Tucker", comment = c(ORCID = "0009-0008-5190-6423")),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://github.com/trissyboats/seafloormapRcore",
+  textVersion = paste0(
+    "Tucker T (2026). seafloormapRcore: Shared Engine for Sessile Marine ",
+    "Species Habitat Suitability Mapping. R package version ", meta$Version,
+    ". https://github.com/trissyboats/seafloormapRcore"
+  )
+)

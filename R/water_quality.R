@@ -46,7 +46,7 @@
 #' Unclassified or unmatched sites receive `shellfish_class = "Unclassified"`
 #' and a penalty of 0.70 (precautionary principle).
 #'
-#' @param result Dataframe from [predict_oyster()] or [score_locations()].
+#' @param result Dataframe from `oystermapR::predict_oyster()` or [score_locations()].
 #'   Must contain `lat` and `lon`.
 #' @param class_col Character. Name of an existing column in `result` containing
 #'   class values. If supplied, `classified_areas` and `fetch_live` are ignored.

@@ -15,12 +15,12 @@ generate_summary_pdf(
 )
 }
 \arguments{
-\item{result}{A dataframe returned by \code{\link[=predict_oyster]{predict_oyster()}}.}
+\item{result}{A dataframe returned by \code{oystermapR::predict_oyster()}.}
 
 \item{output}{Character. Output \code{.pdf} file path.
 Default \code{"oyster_summary.pdf"}.}
 
-\item{species}{Character. Species key used in \code{\link[=predict_oyster]{predict_oyster()}}.
+\item{species}{Character. Species key used in \code{oystermapR::predict_oyster()}.
 Default \code{"ostrea_edulis"}.}
 
 \item{title}{Character. Report title shown in the header.
@@ -37,7 +37,7 @@ The output file path (invisibly).
 }
 \description{
 Produces a self-contained multi-page A4 PDF directly from the output of
-\code{\link[=predict_oyster]{predict_oyster()}} without requiring LaTeX, pandoc, or Rmd rendering.
+\code{oystermapR::predict_oyster()} without requiring LaTeX, pandoc, or Rmd rendering.
 The PDF is designed for printing and contains four pages:
 \itemize{
 \item \strong{Page 1} -- Title header, executive summary table, class breakdown bar

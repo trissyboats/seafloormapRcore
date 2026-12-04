@@ -206,8 +206,8 @@ print.layer_reproducibility <- function(x, ...) {
 }
 
 
-# Names recognised as the survey-line column. Mirrored in the SaaS API
-# (api/runs.py _LINE_COLUMN_NAMES); keep the two in step.
+# Names recognised as the survey-line column. Other tools that read
+# the same survey files should accept the same names.
 .line_col_names <- function() {
   c("line_id", "line", "survey_line", "pass", "pass_id", "transect", "track")
 }

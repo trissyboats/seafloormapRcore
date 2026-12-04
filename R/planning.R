@@ -78,7 +78,7 @@
 #' operators. For pure restoration work, the `restoration_reef` gear type is
 #' always included and is the most relevant output.
 #'
-#' @param result Dataframe from [predict_oyster()] with environmental columns.
+#' @param result Dataframe from `oystermapR::predict_oyster()` with environmental columns.
 #' @param gear_types Character vector of gear types to assess. Options:
 #'   `"longline"`, `"bottom_culture"`, `"intertidal_rack"`, `"raft"`,
 #'   `"restoration_reef"`. Default: all five.
@@ -227,7 +227,7 @@ assess_gear_feasibility <- function(result,
 #' development.
 #'
 #' The index weighs four components:
-#' 1. **Ecological suitability** (40%) -- from [predict_oyster()]
+#' 1. **Ecological suitability** (40%) -- from `oystermapR::predict_oyster()`
 #' 2. **Gear feasibility** (25%) -- best gear score from [assess_gear_feasibility()]
 #' 3. **Accessible patch area** (20%) -- log-scaled area of connected suitable
 #'    habitat (from [analyse_connectivity()] if available)
@@ -235,7 +235,7 @@ assess_gear_feasibility <- function(result,
 #'    `harbours` table supplied) or flat 0.5 if unknown
 #'
 #' @param result Dataframe from [assess_gear_feasibility()] (which itself
-#'   requires [predict_oyster()] output). Optionally also run
+#'   requires `oystermapR::predict_oyster()` output). Optionally also run
 #'   [analyse_connectivity()] first to enable area scoring.
 #' @param harbours Dataframe or NULL. Known harbour/landing locations with
 #'   `lat` and `lon` columns. Used to score site accessibility.

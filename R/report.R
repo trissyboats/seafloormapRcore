@@ -5,7 +5,7 @@
 #' Generate a formatted survey report from predict_oyster() results
 #'
 #' @description
-#' Renders a structured assessment report from the output of [predict_oyster()].
+#' Renders a structured assessment report from the output of `oystermapR::predict_oyster()`.
 #' The report includes an executive summary, suitability class breakdown,
 #' per-variable scoring table, most common limiting factors, top introduction
 #' sites, and a methodology section.
@@ -13,13 +13,13 @@
 #' Output format is PDF by default (requires a LaTeX installation -- see Note
 #' below). HTML is also supported and requires no additional system software.
 #'
-#' @param result A dataframe returned by [predict_oyster()].
+#' @param result A dataframe returned by `oystermapR::predict_oyster()`.
 #' @param output Character. Output file path. Extension determines format:
 #'   `.pdf` for PDF, `.html` for HTML. Default `"oyster_report.pdf"`.
 #' @param title Character. Report title. Default `"Oyster Suitability Assessment"`.
 #' @param author Character. Author name(s) to appear on the title page.
 #'   Default `""` (omitted).
-#' @param species Character. Species key used in [predict_oyster()].
+#' @param species Character. Species key used in `oystermapR::predict_oyster()`.
 #'   Default `"ostrea_edulis"`.
 #' @param top_n Integer. Number of top introduction sites to include in the
 #'   report (default `5`).
@@ -27,7 +27,7 @@
 #'   [validate_against_records()]. When supplied, adds a Validation section
 #'   with ROC curve, AUC, TSS, and confusion-matrix metrics.
 #' @param comparison Dataframe or `NULL`. Optional output from
-#'   [compare_species()]. When supplied, adds a Competition Adjustment section
+#'   `compare_species()`. When supplied, adds a Competition Adjustment section
 #'   showing the *M. gigas* competitive pressure penalty on *O. edulis* scores.
 #' @param open Logical. Open the report in your default viewer after rendering
 #'   (default `TRUE`).

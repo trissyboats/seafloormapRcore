@@ -14,9 +14,9 @@ add_suitability_ci(
 )
 }
 \arguments{
-\item{result}{Dataframe returned by \code{\link[=predict_oyster]{predict_oyster()}}.}
+\item{result}{Dataframe returned by \code{oystermapR::predict_oyster()}.}
 
-\item{tolerances}{Species tolerance list from \code{\link[=get_species_tolerances]{get_species_tolerances()}}.}
+\item{tolerances}{Species tolerance list from \code{get_species_tolerances()}.}
 
 \item{n_boot}{Integer. Number of bootstrap resamples (default 200).}
 

@@ -48,7 +48,7 @@ column per variable (\verb{interp_method_<var>}), and kriging variance columns
 Converts sparse point observations (CTD casts, ADCP profiles) to a regular
 grid by spatial interpolation. The interpolated grid is returned in the same
 dataframe format as the raw survey, and can be passed directly to
-\code{\link[=predict_oyster]{predict_oyster()}}.
+\code{oystermapR::predict_oyster()}.
 
 \strong{Method selection} (applied per variable independently):
 \itemize{

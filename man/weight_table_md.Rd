@@ -26,3 +26,15 @@ pasting into a methods section or a supplementary file. Every number in the
 output is read back from the objects rather than transcribed, so
 re-rendering after a change refreshes the whole table.
 }
+\examples{
+set.seed(1)
+tol <- list(latin_name = "Exemplum exemplum",
+            scored = list(depth = list(rank = 1), slope = list(rank = 2),
+                          bpi = list(rank = 3)))
+scores <- data.frame(depth = runif(200), slope = runif(200),
+                     bpi = rep(0.8, 200))   # no spread: takes no weight
+ew <- evidence_weights(scores,
+                       reliability = c(depth = 0.9, slope = 0.6, bpi = 0.8),
+                       tolerances  = tol)
+cat(weight_table_md(ew), sep = "\n")
+}

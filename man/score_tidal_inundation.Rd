@@ -23,3 +23,10 @@ computes it from \code{elevation_msl_m} plus tidal range, and scores against
 \code{tolerances$scored$tidal_inundation} which defines \code{optimal_min},
 \code{optimal_max}, \code{acceptable_min}, \code{acceptable_max}.
 }
+\examples{
+tol <- list(scored = list(tidal_inundation = list(
+  optimal_min = 0.3, optimal_max = 0.6,
+  acceptable_min = 0.1, acceptable_max = 0.9)))
+marsh <- data.frame(elevation_msl_m = c(-1, 0, 0.6, 1.2))
+score_tidal_inundation(marsh, tol, tidal_range_m = 2)
+}

@@ -14,9 +14,9 @@ project_suitability(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} (the baseline).}
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()} (the baseline).}
 
-\item{tolerances}{Species tolerance list from \code{\link[=get_species_tolerances]{get_species_tolerances()}}.}
+\item{tolerances}{Species tolerance list from \code{get_species_tolerances()}.}
 
 \item{scenarios}{Character vector of built-in scenario names, or NULL to
 use \code{custom_deltas} only. Built-in: \code{"rcp26"}, \code{"rcp45"}, \code{"rcp85"}.

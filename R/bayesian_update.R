@@ -94,7 +94,7 @@
 #'   columns matching the environmental variables to update (e.g.
 #'   `temperature`, `salinity`, `depth`).
 #' @param species Character. Species key (e.g. `"ostrea_edulis"`). See
-#'   [list_species()].
+#'   `list_species()`.
 #' @param update_vars Character vector. Variables to update parameters for.
 #'   Defaults to all numeric scored variables present in `records`.
 #' @param presence_col Character. Name of presence/absence column (default
@@ -180,7 +180,7 @@ update_species_tolerances <- function(records,
   tols <- .get_cached_tolerances(species)
   if (is.null(tols)) {
     tols <- tryCatch(
-      get_species_tolerances(species),
+      .lookup_species_tolerances(species),
       error = function(e) cli::cli_abort(
         "Species '{species}' not found. Use list_species() to see available species."
       )
@@ -599,7 +599,7 @@ update_species_tolerances <- function(records,
 #'   variable only; otherwise returns the full `$scored` list.
 #'
 #' @return Named list of tolerance parameters (same structure as
-#'   [get_species_tolerances()]`$scored`).
+#'   `get_species_tolerances()``$scored`).
 #'
 #' @export
 #' @examples
@@ -709,7 +709,7 @@ save_tolerance_update <- function(species = "all",
 #'
 #' @description
 #' Reads a previously saved `.rds` file (from [save_tolerance_update()]) and
-#' restores it into the session cache. Subsequent calls to [predict_oyster()]
+#' restores it into the session cache. Subsequent calls to `oystermapR::predict_oyster()`
 #' and [score_locations()] will automatically use the loaded parameters.
 #'
 #' @param species Character. Species key or `"all"` to load all `.rds` files
@@ -857,12 +857,12 @@ load_tolerance_update <- function(species = "all",
 #' Apply any cached Bayesian updates to a tolerance list
 #'
 #' @description
-#' Called internally by [get_species_tolerances()] and [predict_oyster()] to
+#' Called internally by `get_species_tolerances()` and `oystermapR::predict_oyster()` to
 #' transparently substitute updated parameters when a Bayesian update exists
 #' for a species in the session cache. End users rarely need to call this
 #' directly.
 #'
-#' @param tols Tolerance list from [get_species_tolerances()].
+#' @param tols Tolerance list from `get_species_tolerances()`.
 #' @param species Character. Species key.
 #' @return Updated tolerance list (or unchanged if no cache entry found).
 #' @keywords internal

@@ -41,10 +41,10 @@
 #' and is directly interpretable: "how much does AUC fall if I destroy the
 #' information in variable X?"
 #'
-#' @param predicted Dataframe from [predict_oyster()] with `lat`, `lon`,
+#' @param predicted Dataframe from `oystermapR::predict_oyster()` with `lat`, `lon`,
 #'   `suitability`, and per-variable score columns (e.g. `score_temperature`,
 #'   `score_salinity`). The function uses the per-variable component scores
-#'   already computed by [predict_oyster()].
+#'   already computed by `oystermapR::predict_oyster()`.
 #' @param records Dataframe of presence/absence records (same format as
 #'   [validate_against_records()]).
 #' @param presence_col Character. Name of presence/absence column (default
@@ -278,7 +278,7 @@ permutation_importance <- function(predicted,
 #' 2008; Zurell et al. 2020 ODMAP protocol). Use it to verify that predicted
 #' responses match ecological expectations before submission.
 #'
-#' @param predicted Dataframe from [predict_oyster()] containing `lat`, `lon`,
+#' @param predicted Dataframe from `oystermapR::predict_oyster()` containing `lat`, `lon`,
 #'   `suitability`, and per-variable score/weight columns.
 #' @param species Character. Species key (e.g. `"ostrea_edulis"`). Used to
 #'   retrieve tolerance parameters for the scoring function.
@@ -345,7 +345,7 @@ sensitivity_analysis <- function(predicted,
   }
 
   # \u2500\u2500 Load species tolerances (with Bayesian updates) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-  tols <- get_species_tolerances(species)
+  tols <- .lookup_species_tolerances(species)
   tols <- .apply_bayesian_update(tols, species)
 
   if (!variable %in% names(tols$scored))

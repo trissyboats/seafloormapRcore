@@ -17,7 +17,7 @@ score_sediment_stability(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}}. Must contain \code{lat}, \code{lon}.
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()}. Must contain \code{lat}, \code{lon}.
 Key optional columns (column names configurable via arguments):
 \itemize{
 \item \code{current_ms}: depth-averaged current speed (m/s)

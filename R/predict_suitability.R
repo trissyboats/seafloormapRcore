@@ -63,6 +63,30 @@
 #' @seealso [evidence_weights()], [evidence_coverage()], [confidence_score()],
 #'   [weight_table_md()]
 #'
+#' @examples
+#' # Species packages supply full tolerance lists; this one is minimal.
+#' tol <- list(
+#'   latin_name  = "Exemplum exemplum",
+#'   exclusions  = list(temperature = list(min = 2, max = 26)),
+#'   scored = list(
+#'     temperature = list(rank = 1, type = "optimal_range",
+#'                        optimal_min = 12, optimal_max = 20,
+#'                        acceptable_min = 5, acceptable_max = 26),
+#'     salinity    = list(rank = 2, type = "optimal_range",
+#'                        optimal_min = 25, optimal_max = 35,
+#'                        acceptable_min = 15, acceptable_max = 40)
+#'   ),
+#'   seasonal_overrides = list()
+#' )
+#' survey <- data.frame(
+#'   lat = c(50.30, 50.31, 50.32), lon = c(-4.15, -4.16, -4.17),
+#'   date = "2024-06-01",
+#'   temperature = c(15, 24, 29), salinity = c(33, 30, 34)
+#' )
+#' res <- predict_suitability(survey, tol, species = "example",
+#'                            contours = FALSE)
+#' res[, c("temperature", "excluded", "suitability", "suitability_class")]
+#'
 #' @export
 predict_suitability <- function(data,
                                 tolerances,

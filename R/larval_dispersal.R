@@ -319,7 +319,7 @@
 #' | *O. stentina* | 2--7 days | lecithotrophic | ~20 km |
 #' | *O. lurida* | 3--10 days | lecithotrophic | ~30 km |
 #'
-#' @param result Dataframe from [predict_oyster()] with `lat`, `lon`,
+#' @param result Dataframe from `oystermapR::predict_oyster()` with `lat`, `lon`,
 #'   `suitability` columns.
 #' @param species Character. Species key (e.g. `"ostrea_edulis"`). Used to
 #'   look up pelagic larval duration for dispersal kernel. Required if

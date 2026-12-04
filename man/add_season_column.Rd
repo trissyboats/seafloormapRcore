@@ -19,3 +19,8 @@ The input dataframe with an additional column \code{season}.
 \description{
 Vectorised wrapper around \code{\link[=detect_season]{detect_season()}} for use on dataframes.
 }
+\examples{
+df <- data.frame(lat = c(56.5, -33.9), lon = c(-5.4, 151.2),
+                 date = c("2024-01-15", "2024-01-15"))
+add_season_column(df)   # winter in the north, summer in the south
+}

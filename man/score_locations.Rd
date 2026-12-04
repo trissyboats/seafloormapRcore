@@ -9,7 +9,7 @@ score_locations(df, tolerances, verbose = FALSE)
 \arguments{
 \item{df}{A dataframe processed by \code{\link[=check_exclusions]{check_exclusions()}}.}
 
-\item{tolerances}{Species tolerance list from \code{\link[=get_species_tolerances]{get_species_tolerances()}}.}
+\item{tolerances}{Species tolerance list from \code{get_species_tolerances()}.}
 
 \item{verbose}{Logical. Print per-variable scoring summary (default \code{FALSE}).}
 }
@@ -28,4 +28,22 @@ Applies \code{\link[=.score_row]{.score_row()}} across every non-excluded row. E
 receive \code{suitability = 0}. Adds per-variable score columns and a
 \code{limiting_factors} column identifying the variables most constraining
 the score at each location.
+}
+\examples{
+tol <- list(
+  latin_name = "Exemplum exemplum",
+  exclusions = list(temperature = list(min = 2, max = 26)),
+  scored = list(
+    temperature = list(rank = 1, type = "optimal_range",
+                       optimal_min = 12, optimal_max = 20,
+                       acceptable_min = 5, acceptable_max = 26),
+    salinity    = list(rank = 2, type = "optimal_range",
+                       optimal_min = 25, optimal_max = 35,
+                       acceptable_min = 15, acceptable_max = 40)
+  ),
+  seasonal_overrides = list()
+)
+survey <- data.frame(lat = 50.3, lon = -4.1, temperature = c(15, 23, 28),
+                     salinity = 33)
+score_locations(check_exclusions(survey, tol), tol)
 }

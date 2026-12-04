@@ -15,7 +15,7 @@ assess_gear_feasibility(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} with environmental columns.}
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()} with environmental columns.}
 
 \item{gear_types}{Character vector of gear types to assess. Options:
 \code{"longline"}, \code{"bottom_culture"}, \code{"intertidal_rack"}, \code{"raft"},

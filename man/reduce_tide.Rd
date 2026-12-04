@@ -40,3 +40,8 @@ above it, from an official source for your site. Negative reduced depths
 (ground above the datum) are kept. It stops, rather than return unreduced
 depths, if the tide cannot be predicted.
 }
+\examples{
+survey <- data.frame(lat = 51.1, lon = 1.3, depth = c(8, 8),
+                     date = c("2024-06-01 06:00", "2024-06-01 12:00"))
+reduce_tide(survey, method = "harmonic")
+}

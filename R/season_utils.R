@@ -57,6 +57,10 @@ detect_season <- function(date, lat) {
 #' @param lat_col  Name of the latitude column (default `"lat"`).
 #'
 #' @return The input dataframe with an additional column `season`.
+#' @examples
+#' df <- data.frame(lat = c(56.5, -33.9), lon = c(-5.4, 151.2),
+#'                  date = c("2024-01-15", "2024-01-15"))
+#' add_season_column(df)   # winter in the north, summer in the south
 #' @export
 add_season_column <- function(df, date_col = NULL, lat_col = "lat") {
   if (is.null(date_col)) {

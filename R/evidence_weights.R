@@ -67,7 +67,7 @@
 #' own coverage by adding layers would be measuring its own enthusiasm.
 #'
 #' @param tolerances A species tolerance list (see
-#'   [get_species_tolerances()] in any sibling package).
+#'   `get_species_tolerances()` in any sibling package).
 #' @param observed Character vector of tolerance-spec variable names the
 #'   survey observed. Names not present in the spec are ignored with a
 #'   warning.
@@ -387,6 +387,17 @@ reliability_from_perturbation <- function(x, sigma,
 #' reports coverage separately. A zero weight means "did not discriminate
 #' here", never "does not matter".
 #'
+#' @examples
+#' set.seed(1)
+#' tol <- list(latin_name = "Exemplum exemplum",
+#'             scored = list(depth = list(rank = 1), slope = list(rank = 2),
+#'                           bpi = list(rank = 3)))
+#' scores <- data.frame(depth = runif(200), slope = runif(200),
+#'                      bpi = rep(0.8, 200))   # no spread: takes no weight
+#' ew <- evidence_weights(scores,
+#'                        reliability = c(depth = 0.9, slope = 0.6, bpi = 0.8),
+#'                        tolerances  = tol)
+#' ew$weights
 #' @export
 evidence_weights <- function(scores,
                              reliability,
@@ -617,6 +628,27 @@ confidence_score <- function(components, weights) {
 #'   `"evidence_weights"` and `"evidence_coverage"` and are what belongs in a
 #'   methods section.
 #'
+#' @examples
+#' tol <- list(
+#'   latin_name = "Exemplum exemplum",
+#'   exclusions = list(temperature = list(min = 2, max = 26)),
+#'   scored = list(
+#'     temperature = list(rank = 1, type = "optimal_range",
+#'                        optimal_min = 12, optimal_max = 20,
+#'                        acceptable_min = 5, acceptable_max = 26),
+#'     salinity    = list(rank = 2, type = "optimal_range",
+#'                        optimal_min = 25, optimal_max = 35,
+#'                        acceptable_min = 15, acceptable_max = 40)
+#'   ),
+#'   seasonal_overrides = list()
+#' )
+#' survey <- data.frame(lat = 50.3, lon = -4.1,
+#'                      temperature = c(10, 15, 22, 25),
+#'                      salinity    = c(20, 30, 33, 38))
+#' scored <- score_locations(check_exclusions(survey, tol), tol)
+#' res <- evidence_suitability(scored, tol,
+#'                             reliability = c(temperature = 0.9, salinity = 0.5))
+#' res[, c("temperature", "salinity", "suitability", "suitability_class")]
 #' @export
 evidence_suitability <- function(df,
                                  tolerances,
@@ -746,6 +778,17 @@ evidence_suitability <- function(df,
 #' @param file Optional path. Written there if given, and returned invisibly.
 #'
 #' @return A character vector of markdown lines.
+#' @examples
+#' set.seed(1)
+#' tol <- list(latin_name = "Exemplum exemplum",
+#'             scored = list(depth = list(rank = 1), slope = list(rank = 2),
+#'                           bpi = list(rank = 3)))
+#' scores <- data.frame(depth = runif(200), slope = runif(200),
+#'                      bpi = rep(0.8, 200))   # no spread: takes no weight
+#' ew <- evidence_weights(scores,
+#'                        reliability = c(depth = 0.9, slope = 0.6, bpi = 0.8),
+#'                        tolerances  = tol)
+#' cat(weight_table_md(ew), sep = "\n")
 #' @export
 weight_table_md <- function(weights, coverage = NULL, title = NULL,
                             file = NULL) {

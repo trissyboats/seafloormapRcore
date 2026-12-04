@@ -47,7 +47,7 @@
 #' - `closure_days` (optional) -- number of days the area was closed; default 1
 #'   per event if absent
 #'
-#' @param result Dataframe from [predict_oyster()]. Must contain `lat`, `lon`.
+#' @param result Dataframe from `oystermapR::predict_oyster()`. Must contain `lat`, `lon`.
 #'   Optional: `din_ug_l` (dissolved inorganic nitrogen ugg/L) and
 #'   `temp_surface_c` / `temp_bottom_c` for stratification index.
 #' @param hab_data Dataframe of historical HAB events (see Details), or NULL.

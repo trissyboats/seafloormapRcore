@@ -1,7 +1,7 @@
 #' Export suitability scores as a smooth interpolated GeoTIFF heatmap for QGIS
 #'
 #' @description
-#' Takes the scored point dataset from [predict_oyster()] and produces a
+#' Takes the scored point dataset from `oystermapR::predict_oyster()` and produces a
 #' **smooth, continuous raster heatmap** using Inverse Distance Weighting (IDW)
 #' interpolation -- the same technique used by systems like Lowrance BioBase.
 #' The result looks like a fluid heat surface over your survey area rather than
@@ -13,7 +13,7 @@
 #' 3. **n_observations** -- how many survey points fell within each raster cell
 #'    (data density diagnostic).
 #'
-#' @param df A dataframe processed by [predict_oyster()], containing columns
+#' @param df A dataframe processed by `oystermapR::predict_oyster()`, containing columns
 #'   `lat`, `lon`, `suitability`, `excluded`.
 #' @param path Character. Output `.tif` file path.
 #' @param resolution Numeric. Raster cell size in decimal degrees. Default
@@ -371,6 +371,12 @@ export_contours <- function(tif_path,
 #'
 #' @param tif_path Character. Path to the `.tif` from [export_geotiff()].
 #' @return The `.qml` file path (invisibly).
+#' @examples
+#' r <- terra::rast(nrows = 5, ncols = 5, vals = seq(0, 1, length.out = 25))
+#' tif <- tempfile(fileext = ".tif")
+#' terra::writeRaster(r, tif)
+#' qml <- export_qml_style(tif)
+#' file.exists(qml)
 #' @export
 export_qml_style <- function(tif_path) {
 

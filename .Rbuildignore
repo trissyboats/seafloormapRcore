@@ -2,3 +2,13 @@
 ^\.Rproj\.user$
 ^\.git$
 ^\.github$
+^data-raw$
+^\.DS_Store$
+^\.gitignore$
+^README\.Rmd$
+^cran-comments\.md$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^codemeta\.json$
+^CRAN-SUBMISSION$

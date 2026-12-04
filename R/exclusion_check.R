@@ -22,7 +22,7 @@
 #'   column names (see **Column Naming** below). Any exclusion factor for
 #'   which no column is present is silently skipped with a warning.
 #' @param tolerances A species tolerance list as returned by
-#'   [get_species_tolerances()].
+#'   `get_species_tolerances()`.
 #'
 #' @section Column Naming:
 #' The function recognises these column names (case-insensitive):
@@ -40,10 +40,16 @@
 #'
 #' @export
 #' @examples
-#' tol <- get_species_tolerances("ostrea_edulis")
+#' # A minimal tolerance list; species packages supply full ones via
+#' # their own get_species_tolerances().
+#' tol <- list(exclusions = list(
+#'   temperature      = list(min = 2, max = 28),
+#'   salinity         = list(min = 15, max = 40),
+#'   dissolved_oxygen = list(min = 3)
+#' ))
 #' df <- data.frame(
-#'   lat = 51.5, lon = -2.5,
-#'   temperature = 8, salinity = 28, dissolved_oxygen = 7
+#'   lat = c(51.5, 51.6), lon = c(-2.5, -2.6),
+#'   temperature = c(8, 30), salinity = c(28, 33), dissolved_oxygen = c(7, 6)
 #' )
 #' check_exclusions(df, tol)
 check_exclusions <- function(df, tolerances) {
@@ -177,7 +183,7 @@ check_exclusions <- function(df, tolerances) {
       too_cold_air <- .lt(a, excl$air_temperature_min$min)
       excluded <- excluded | too_cold_air
       reasons[too_cold_air] <- lapply(seq_len(n)[too_cold_air], function(i)
-        c(reasons[[i]], sprintf("air_temp_freeze (%.1f < %.1f°C)",
+        c(reasons[[i]], sprintf("air_temp_freeze (%.1f < %.1f\u00b0C)",
                                 a[i], excl$air_temperature_min$min)))
     } else {
       cli::cli_warn("No air-temperature column found; skipping freeze exclusion.")

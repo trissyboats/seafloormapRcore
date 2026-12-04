@@ -12,7 +12,7 @@ utils::globalVariables(c(
 #'
 #' @description
 #' Produces a self-contained multi-page A4 PDF directly from the output of
-#' [predict_oyster()] without requiring LaTeX, pandoc, or Rmd rendering.
+#' `oystermapR::predict_oyster()` without requiring LaTeX, pandoc, or Rmd rendering.
 #' The PDF is designed for printing and contains four pages:
 #'
 #' * **Page 1** -- Title header, executive summary table, class breakdown bar
@@ -20,10 +20,10 @@ utils::globalVariables(c(
 #' * **Page 3** -- Per-variable mean score chart (horizontal bar)
 #' * **Page 4** -- Score distribution histogram + class count bar chart
 #'
-#' @param result A dataframe returned by [predict_oyster()].
+#' @param result A dataframe returned by `oystermapR::predict_oyster()`.
 #' @param output Character. Output `.pdf` file path.
 #'   Default `"oyster_summary.pdf"`.
-#' @param species Character. Species key used in [predict_oyster()].
+#' @param species Character. Species key used in `oystermapR::predict_oyster()`.
 #'   Default `"ostrea_edulis"`.
 #' @param title Character. Report title shown in the header.
 #'   Default `"Oyster Suitability Summary"`.
@@ -57,7 +57,7 @@ generate_summary_pdf <- function(result,
     ))
 
   # -- Tolerances -----------------------------------------------------------
-  tol <- get_species_tolerances(species)
+  tol <- .lookup_species_tolerances(species)
 
   # -- Guard columns --------------------------------------------------------
   if (!"excluded" %in% names(result)) result$excluded <- FALSE

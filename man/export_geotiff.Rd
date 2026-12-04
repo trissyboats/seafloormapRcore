@@ -17,7 +17,7 @@ export_geotiff(
 )
 }
 \arguments{
-\item{df}{A dataframe processed by \code{\link[=predict_oyster]{predict_oyster()}}, containing columns
+\item{df}{A dataframe processed by \code{oystermapR::predict_oyster()}, containing columns
 \code{lat}, \code{lon}, \code{suitability}, \code{excluded}.}
 
 \item{path}{Character. Output \code{.tif} file path.}
@@ -57,7 +57,7 @@ The output file path (invisibly). Also writes a \code{.qml} QGIS style
 file alongside the \code{.tif} automatically.
 }
 \description{
-Takes the scored point dataset from \code{\link[=predict_oyster]{predict_oyster()}} and produces a
+Takes the scored point dataset from \code{oystermapR::predict_oyster()} and produces a
 \strong{smooth, continuous raster heatmap} using Inverse Distance Weighting (IDW)
 interpolation -- the same technique used by systems like Lowrance BioBase.
 The result looks like a fluid heat surface over your survey area rather than

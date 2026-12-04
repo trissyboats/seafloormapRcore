@@ -13,7 +13,7 @@ smooth_suitability(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} with \code{lat}, \code{lon},
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()} with \code{lat}, \code{lon},
 \code{suitability}, and \code{excluded} columns.}
 
 \item{bandwidth_m}{Numeric. Gaussian kernel bandwidth (1 sigma) in metres.

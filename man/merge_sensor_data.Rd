@@ -35,13 +35,13 @@ column).}
 \value{
 A single dataframe with all oystermapR-compatible columns populated
 from their respective sensor sources. Columns that weren't available from
-any sensor will be absent from the result -- \code{\link[=predict_oyster]{predict_oyster()}} handles
+any sensor will be absent from the result -- \code{oystermapR::predict_oyster()} handles
 missing columns gracefully.
 }
 \description{
 Takes any number of sensor dataframes (from \code{\link[=read_nortek_adcp]{read_nortek_adcp()}},
 \code{\link[=read_generic_csv]{read_generic_csv()}}, or custom sources) and merges them spatially into a
-single table ready for \code{\link[=predict_oyster]{predict_oyster()}}.
+single table ready for \code{oystermapR::predict_oyster()}.
 
 Each dataset is first rounded to a common spatial resolution grid. Datasets
 are then joined using the grid cell key -- cells that exist in multiple

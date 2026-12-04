@@ -17,7 +17,7 @@ generate_report(
 )
 }
 \arguments{
-\item{result}{A dataframe returned by \code{\link[=predict_oyster]{predict_oyster()}}.}
+\item{result}{A dataframe returned by \code{oystermapR::predict_oyster()}.}
 
 \item{output}{Character. Output file path. Extension determines format:
 \code{.pdf} for PDF, \code{.html} for HTML. Default \code{"oyster_report.pdf"}.}
@@ -27,7 +27,7 @@ generate_report(
 \item{author}{Character. Author name(s) to appear on the title page.
 Default \code{""} (omitted).}
 
-\item{species}{Character. Species key used in \code{\link[=predict_oyster]{predict_oyster()}}.
+\item{species}{Character. Species key used in \code{oystermapR::predict_oyster()}.
 Default \code{"ostrea_edulis"}.}
 
 \item{top_n}{Integer. Number of top introduction sites to include in the
@@ -38,7 +38,7 @@ report (default \code{5}).}
 with ROC curve, AUC, TSS, and confusion-matrix metrics.}
 
 \item{comparison}{Dataframe or \code{NULL}. Optional output from
-\code{\link[=compare_species]{compare_species()}}. When supplied, adds a Competition Adjustment section
+\code{compare_species()}. When supplied, adds a Competition Adjustment section
 showing the \emph{M. gigas} competitive pressure penalty on \emph{O. edulis} scores.}
 
 \item{open}{Logical. Open the report in your default viewer after rendering
@@ -48,7 +48,7 @@ showing the \emph{M. gigas} competitive pressure penalty on \emph{O. edulis} sco
 The output file path (invisibly).
 }
 \description{
-Renders a structured assessment report from the output of \code{\link[=predict_oyster]{predict_oyster()}}.
+Renders a structured assessment report from the output of \code{oystermapR::predict_oyster()}.
 The report includes an executive summary, suitability class breakdown,
 per-variable scoring table, most common limiting factors, top introduction
 sites, and a methodology section.

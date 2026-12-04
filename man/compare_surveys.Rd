@@ -12,7 +12,7 @@ compare_surveys(
 )
 }
 \arguments{
-\item{surveys}{Named list of dataframes from \code{\link[=predict_oyster]{predict_oyster()}}. Names
+\item{surveys}{Named list of dataframes from \code{oystermapR::predict_oyster()}. Names
 should be meaningful labels (e.g. survey year or site name).}
 
 \item{cell_deg}{Numeric. Spatial rounding tolerance in decimal degrees for

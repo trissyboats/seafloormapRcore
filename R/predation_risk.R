@@ -47,7 +47,7 @@
 #'   each record is treated as presence-only (density = 1)
 #' - `date` (optional) -- survey date (used to filter to relevant season)
 #'
-#' @param result Dataframe from [predict_oyster()] with `lat`, `lon`, and
+#' @param result Dataframe from `oystermapR::predict_oyster()` with `lat`, `lon`, and
 #'   optionally `depth_m` and `substrate` columns.
 #' @param predator_data Dataframe of predator records (see Details), or NULL.
 #' @param fetch_live Logical. Query EMODnet Biology API (default FALSE).

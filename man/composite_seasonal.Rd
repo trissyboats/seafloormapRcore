@@ -13,7 +13,7 @@ composite_seasonal(
 )
 }
 \arguments{
-\item{surveys}{Named list of dataframes from \code{\link[=predict_oyster]{predict_oyster()}}. Each must
+\item{surveys}{Named list of dataframes from \code{oystermapR::predict_oyster()}. Each must
 have \code{lat}, \code{lon}, and \code{suitability} columns. Names are used as season
 labels (e.g. \code{list(spring = r1, summer = r2, autumn = r3)}).}
 

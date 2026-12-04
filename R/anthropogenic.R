@@ -62,7 +62,7 @@
 #' - `dredge_areas`: dataframe with `lat`, `lon` identifying licensed
 #'   aggregate extraction areas (all sites within the polygon receive score 1.0).
 #'
-#' @param result Dataframe from [predict_oyster()]. Must contain `lat`, `lon`.
+#' @param result Dataframe from `oystermapR::predict_oyster()`. Must contain `lat`, `lon`.
 #' @param trawling_data Dataframe of ICES VMS SAR data (see Details), or NULL.
 #' @param anchor_data Dataframe of anchoring density data, or NULL.
 #' @param dredge_areas Dataframe of dredging/extraction area centroids, or NULL.

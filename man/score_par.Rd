@@ -27,3 +27,10 @@ tolerances).
 Compensation point is the minimum PAR sustaining net photosynthesis
 (Duarte 1991: ~10-15\% of surface PAR for most seagrasses).
 }
+\examples{
+tol <- list(scored = list(par = list(rank = 1, compensation_min = 3,
+                                    optimal_min = 10, optimal_max = 40,
+                                    saturation_max = 60)))
+survey <- data.frame(depth = c(1, 5, 15), par_surface = 40, kd = 0.25)
+score_par(survey, tol)
+}

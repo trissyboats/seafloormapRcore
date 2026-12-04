@@ -24,7 +24,7 @@ columns matching the environmental variables to update (e.g.
 \code{temperature}, \code{salinity}, \code{depth}).}
 
 \item{species}{Character. Species key (e.g. \code{"ostrea_edulis"}). See
-\code{\link[=list_species]{list_species()}}.}
+\code{list_species()}.}
 
 \item{update_vars}{Character vector. Variables to update parameters for.
 Defaults to all numeric scored variables present in \code{records}.}

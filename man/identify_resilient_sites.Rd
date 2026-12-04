@@ -9,7 +9,7 @@ identify_resilient_sites(projections, baseline, min_class = "Moderate")
 \arguments{
 \item{projections}{Named list returned by \code{\link[=project_suitability]{project_suitability()}}.}
 
-\item{baseline}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} (the baseline result).}
+\item{baseline}{Dataframe from \code{oystermapR::predict_oyster()} (the baseline result).}
 
 \item{min_class}{Character. Minimum suitability class required in all
 scenarios. One of \code{"High"}, \code{"Moderate"}, \code{"Low"} (default \code{"Moderate"}).}

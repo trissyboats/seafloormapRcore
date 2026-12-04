@@ -133,10 +133,10 @@
 #' hard substrate for attachment.
 #'
 #' The output can be compared directly against the adult suitability score from
-#' [predict_oyster()] to distinguish "good adult habitat" from "likely natural
+#' `oystermapR::predict_oyster()` to distinguish "good adult habitat" from "likely natural
 #' recruitment site."
 #'
-#' @param survey Dataframe of survey measurements. Same format as [predict_oyster()].
+#' @param survey Dataframe of survey measurements. Same format as `oystermapR::predict_oyster()`.
 #' @param species Character. One of `"ostrea_edulis"` or `"magallana_gigas"`.
 #' @param verbose Logical. Print summary (default TRUE).
 #'

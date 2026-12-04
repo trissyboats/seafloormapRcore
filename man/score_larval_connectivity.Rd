@@ -17,7 +17,7 @@ score_larval_connectivity(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}} with \code{lat}, \code{lon},
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()} with \code{lat}, \code{lon},
 \code{suitability} columns.}
 
 \item{species}{Character. Species key (e.g. \code{"ostrea_edulis"}). Used to

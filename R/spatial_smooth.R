@@ -18,7 +18,7 @@
 #' Gaussian bandwidth in metres. Excluded cells (suitability = 0, excluded flag)
 #' are down-weighted but included so that unsuitable barriers are preserved.
 #'
-#' @param result Dataframe from [predict_oyster()] with `lat`, `lon`,
+#' @param result Dataframe from `oystermapR::predict_oyster()` with `lat`, `lon`,
 #'   `suitability`, and `excluded` columns.
 #' @param bandwidth_m Numeric. Gaussian kernel bandwidth (1 sigma) in metres.
 #'   Default 500 m. Increase for sparser surveys; decrease to preserve fine detail.

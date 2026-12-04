@@ -15,7 +15,7 @@ score_hab_risk(
 )
 }
 \arguments{
-\item{result}{Dataframe from \code{\link[=predict_oyster]{predict_oyster()}}. Must contain \code{lat}, \code{lon}.
+\item{result}{Dataframe from \code{oystermapR::predict_oyster()}. Must contain \code{lat}, \code{lon}.
 Optional: \code{din_ug_l} (dissolved inorganic nitrogen ugg/L) and
 \code{temp_surface_c} / \code{temp_bottom_c} for stratification index.}
 

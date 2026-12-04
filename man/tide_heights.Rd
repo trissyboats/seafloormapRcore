@@ -57,3 +57,8 @@ from the gauge nearest the middle of the points.
 \code{"auto"} uses 'pyTMD' when it can and otherwise the gauges, saying which.
 Both give astronomical tide only: wind and air pressure are not included.
 }
+\examples{
+# Offline harmonic prediction from the nearest bundled tide gauge (Dover)
+times <- as.POSIXct(c("2024-06-01 06:00", "2024-06-01 12:00"), tz = "UTC")
+tide_heights(times, lat = 51.1, lon = 1.3, method = "harmonic")
+}

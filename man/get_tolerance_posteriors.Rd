@@ -14,7 +14,7 @@ variable only; otherwise returns the full \verb{$scored} list.}
 }
 \value{
 Named list of tolerance parameters (same structure as
-\code{\link[=get_species_tolerances]{get_species_tolerances()}}\verb{$scored}).
+\verb{get_species_tolerances()``$scored}).
 }
 \description{
 Returns the tolerance parameter list currently held in the session cache,

@@ -16,6 +16,14 @@
 #' @param keep_raw Keep the input depths in `depth_raw_m`.
 #' @return `df` with reduced depths and `water_level_offset_m`;
 #'   `attr(, "vertical")` records what was done.
+#' @examples
+#' survey <- data.frame(
+#'   depth = c(5, 5, 5),
+#'   date  = c("2026-06-01 09:00", "2026-06-01 15:00", "2026-07-15 10:00")
+#' )
+#' levels <- data.frame(date = c("2026-06-01", "2026-07-15"),
+#'                      offset_m = c(0.40, -0.25))
+#' apply_water_level(survey, levels)
 #' @export
 apply_water_level <- function(df, offsets, datetime_col = "date",
                               depth_col = "depth", tz = "UTC", keep_raw = TRUE) {
@@ -89,6 +97,10 @@ apply_water_level <- function(df, offsets, datetime_col = "date",
 #' @param tz Timezone for time strings without an offset.
 #' @return A data frame with `time` and `tide_msl_m`; `attr(, "vertical")`
 #'   records the method, model or station, and distance.
+#' @examples
+#' # Offline harmonic prediction from the nearest bundled tide gauge (Dover)
+#' times <- as.POSIXct(c("2024-06-01 06:00", "2024-06-01 12:00"), tz = "UTC")
+#' tide_heights(times, lat = 51.1, lon = 1.3, method = "harmonic")
 #' @export
 tide_heights <- function(time, lat, lon, method = c("auto", "pytmd", "harmonic"),
                          model = "EOT20",
@@ -207,6 +219,10 @@ tide_heights <- function(time, lat, lon, method = c("auto", "pytmd", "harmonic")
 #' @param ... Passed to [tide_heights()].
 #' @return `df` with reduced depths and `tide_msl_m`; `attr(, "vertical")`
 #'   records what was done.
+#' @examples
+#' survey <- data.frame(lat = 51.1, lon = 1.3, depth = c(8, 8),
+#'                      date = c("2024-06-01 06:00", "2024-06-01 12:00"))
+#' reduce_tide(survey, method = "harmonic")
 #' @export
 reduce_tide <- function(df, datetime_col = "date", depth_col = "depth",
                         lat_col = "lat", lon_col = "lon", msl_above_datum_m = 0,

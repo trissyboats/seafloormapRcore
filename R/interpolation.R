@@ -22,7 +22,7 @@
 #' Converts sparse point observations (CTD casts, ADCP profiles) to a regular
 #' grid by spatial interpolation. The interpolated grid is returned in the same
 #' dataframe format as the raw survey, and can be passed directly to
-#' [predict_oyster()].
+#' `oystermapR::predict_oyster()`.
 #'
 #' **Method selection** (applied per variable independently):
 #' - **Ordinary kriging** is used when >= 50 non-NA observations are available
