@@ -29,8 +29,8 @@ where the old code was wrong.
 * `score_settlement()` failed on a raw survey, the input its help page
   shows. It now applies the settlement exclusion limits first. Input that has
   already been through `predict_suitability()` is scored as before.
-* `sensitivity_analysis()` dropped categorical variables (such as substrate)
-  from the background row, because it took their numeric median. It now uses
-  the most common category.
+* `sensitivity_analysis()` took the numeric median of categorical variables
+  (such as substrate) for its background row. That gave NA, which was then
+  scored as "unknown" (0.5). It now uses the most common category.
 * Copernicus Marine access uses each user's own login, read from
   `~/.Renviron`.

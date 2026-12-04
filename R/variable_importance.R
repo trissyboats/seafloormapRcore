@@ -373,8 +373,8 @@ sensitivity_analysis <- function(predicted,
       if (length(col_hit) > 0 && v != variable) {
         if (identical(tols$scored[[v]]$type, "categorical")) {
           # Categorical variables: the most common category. Taking a
-          # numeric median turned them into NA, which dropped them from
-          # the background row.
+          # numeric median turned them into NA, which then scored as
+          # "unknown".
           vals <- as.character(predicted[[col_hit[1]]])
           vals <- vals[!is.na(vals) & nzchar(vals)]
           if (length(vals) > 0)

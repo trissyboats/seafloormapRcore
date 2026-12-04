@@ -71,8 +71,8 @@ test_that("sensitivity_analysis keeps categorical variables in the background", 
   expect_no_warning(
     pd <- sensitivity_analysis(res, example_tolerances, "temperature",
                                verbose = FALSE))
-  # With substrate held at its most common class ("hard" scores 1), the curve
-  # differs from one where substrate is missing
+  # The old code gave NA (scored as "unknown", 0.5) for substrate; now it
+  # holds the most common class, so the curve differs from one without it
   res_nosub <- res; res_nosub$substrate <- NULL
   pd2 <- sensitivity_analysis(res_nosub, example_tolerances, "temperature",
                               verbose = FALSE)
