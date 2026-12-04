@@ -10,12 +10,17 @@
 #' per-variable scoring table, most common limiting factors, top introduction
 #' sites, and a methodology section.
 #'
-#' Output format is PDF by default (requires a LaTeX installation -- see Note
-#' below). HTML is also supported and requires no additional system software.
+#' **Oyster species only.** The report template is part of the `oystermapR`
+#' package and reads oyster tolerance tables, so this function needs
+#' `oystermapR` installed and a species key it knows. Other species packages
+#' do not provide a report yet.
+#'
+#' Output format is HTML by default. PDF is also supported but needs a LaTeX
+#' installation (see Note below).
 #'
 #' @param result A dataframe returned by `oystermapR::predict_oyster()`.
 #' @param output Character. Output file path. Extension determines format:
-#'   `.pdf` for PDF, `.html` for HTML. Default `"oyster_report.pdf"`.
+#'   `.pdf` for PDF, `.html` for HTML. Default `"oyster_report.html"`.
 #' @param title Character. Report title. Default `"Oyster Suitability Assessment"`.
 #' @param author Character. Author name(s) to appear on the title page.
 #'   Default `""` (omitted).
@@ -32,8 +37,9 @@
 #' @param open Logical. Open the report in your default viewer after rendering
 #'   (default `TRUE`).
 #'
-#' @note **HTML reports** (recommended) require `plotly` and `scales`:
-#'   `install.packages(c("plotly","scales"))`.
+#' @note **HTML reports** (recommended) require `oystermapR`, `rmarkdown`,
+#'   `knitr`, `plotly`, `scales`, `htmlwidgets` and `leaflet`, and the Pandoc
+#'   program (bundled with RStudio).
 #'   **PDF reports** additionally require a LaTeX installation; see the
 #'   Note section below.
 #'
@@ -49,29 +55,19 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' result <- predict_oyster(survey, "ostrea_edulis",
-#'                          output_geotiff = "kames_bay.tif")
-#'
-#' # Standard HTML report (recommended -- Plotly charts, no LaTeX needed)
-#' generate_report(result, "kames_bay_report.html",
-#'                 title  = "Kames Bay Oyster Habitat Assessment",
-#'                 author = "T. Tucker")
-#'
-#' # With validation results embedded
-#' val  <- validate_against_records(result, nbn_records)
-#' generate_report(result, "kames_bay_validated.html",
-#'                 validation = val)
-#'
-#' # With competition adjustment (when comparing species)
-#' comp <- compare_species(survey,
-#'           species = c("ostrea_edulis", "magallana_gigas"))
-#' generate_report(result, "kames_bay_competition.html",
-#'                 comparison = comp)
-#'
-#' # PDF report (requires LaTeX / tinytex)
-#' generate_report(result, "kames_bay_report.pdf",
-#'                 title = "Kames Bay Oyster Habitat Assessment")
+#' \donttest{
+#' # Needs oystermapR, the HTML packages listed above and Pandoc.
+#' pkgs <- c("oystermapR", "rmarkdown", "knitr", "plotly", "scales",
+#'           "htmlwidgets", "leaflet")
+#' if (all(vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)) &&
+#'     rmarkdown::pandoc_available()) {
+#'   survey <- read.csv(system.file("extdata", "sample_survey.csv",
+#'                                  package = "oystermapR"))
+#'   result <- oystermapR::predict_oyster(survey, "ostrea_edulis")
+#'   generate_report(result, file.path(tempdir(), "oyster_report.html"),
+#'                   title = "Example oyster assessment",
+#'                   species = "ostrea_edulis", open = FALSE)
+#' }
 #' }
 generate_report <- function(result,
                             output     = "oyster_report.html",
@@ -84,7 +80,7 @@ generate_report <- function(result,
                             open       = TRUE) {
 
   # ---- Check required Suggests -----------------------------------------------
-  for (pkg in c("rmarkdown", "knitr")) {
+  for (pkg in c("oystermapR", "rmarkdown", "knitr")) {
     if (!requireNamespace(pkg, quietly = TRUE))
       cli::cli_abort(c(
         "Package {.pkg {pkg}} is required by {.fn generate_report}.",
@@ -131,8 +127,8 @@ generate_report <- function(result,
                                package = "oystermapR")
   if (!nzchar(template_path) || !file.exists(template_path)) {
     cli::cli_abort(c(
-      "Report template not found.",
-      "i" = "Reinstall oystermapR: {.code devtools::install('path/to/oystermapR')}"
+      "Report template not found in the installed {.pkg oystermapR}.",
+      "i" = "Install or update it with: {.code install.packages('oystermapR')}"
     ))
   }
 

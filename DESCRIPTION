@@ -46,7 +46,12 @@ Suggests:
     sp (>= 1.6.0),
     lubridate (>= 1.9.0),
     suncalc (>= 0.5.0),
-    oce (>= 1.7.0)
+    oce (>= 1.7.0),
+    oystermapR (>= 1.7.0),
+    plotly,
+    scales,
+    htmlwidgets,
+    leaflet
 Depends:
     R (>= 4.1.0)
 LazyData: true

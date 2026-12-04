@@ -11,6 +11,11 @@
   synthetic. Help-page examples now run on them; only those that need
   internet access, a login or an instrument binary file are not run.
 
+* `generate_report()` is for oyster species only: its report template is part
+  of oystermapR. That package and the ones the HTML report uses (plotly,
+  scales, htmlwidgets, leaflet) are now declared in Suggests, and the function
+  checks for oystermapR first with a clear message.
+
 ## Fixes made before release
 
 These were found while writing runnable examples. They change results only
