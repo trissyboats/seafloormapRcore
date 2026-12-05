@@ -1,3 +1,18 @@
+## Resubmission
+
+This is version 0.1.1, sent to replace 0.1.0, which is still in the
+incoming queue (newbies) and has not been reviewed. Please review this
+version instead of 0.1.0.
+
+While preparing the packages that depend on this one, I found that
+`check_exclusions()` silently ignored any exclusion limit it did not know by
+name (pH, calcium, ammonia, depth, required host fish, excluded sediments,
+and a temperature limit given as `water_temperature`). Sites outside those
+limits were scored instead of excluded, so the dependent species packages
+would have given wrong results for 45 species. 0.1.1 applies every limit,
+with tests; sites inside every limit score exactly as in 0.1.0. Replacing
+0.1.0 now means no version with this bug is published.
+
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
@@ -6,18 +21,16 @@
 * Possibly misspelled words in DESCRIPTION: "JONSWAP" (the Joint North Sea
   Wave Project wave spectrum), "sessile" / "Sessile" (organisms fixed to the
   seabed) and "et al." (in the Roberts et al. citation) are spelled correctly.
-* The win-builder runs reported the GitHub URLs as 404 because the
-  repository was still private; it is now public and both URLs resolve.
 
 ## Test environments
 
 - Local macOS 26.6.2 (aarch64-apple-darwin20), R version 4.4.2 (2024-10-31),
   `R CMD check --as-cran` (including `--run-donttest`) on the built tarball:
-  0 errors, 0 warnings. Three notes come from this machine only: suggested
-  package 'oce' not installed, no network clock, and the macOS HTML checker
-  not recognising HTML5.
-- win-builder, R 4.6.2 (2026-10-29 ucrt): 1 NOTE (new submission; see below)
-- win-builder, R Under development (2026-11-17 r90926 ucrt): 1 NOTE (new submission; see below)
+  0 errors, 0 warnings. Notes from this machine only: suggested package 'oce'
+  not installed, no network clock, and the macOS HTML checker not
+  recognising HTML5.
+- win-builder, R-release: PENDING
+- win-builder, R-devel: PENDING
 
 ## Submission notes
 
