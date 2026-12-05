@@ -31,8 +31,10 @@ with tests; sites inside every limit score exactly as in 0.1.0. Replacing
   0 errors, 0 warnings. Notes from this machine only: suggested package 'oce'
   not installed, no network clock, and the macOS HTML checker not
   recognising HTML5.
-- win-builder, R-release: PENDING
-- win-builder, R-devel: PENDING
+- win-builder, R 4.6.2 (2026-10-29 ucrt): 1 NOTE (new submission and the
+  spellings above)
+- win-builder, R Under development (2026-11-17 r90926 ucrt): 1 NOTE (new
+  submission and the spellings above)
 
 ## Submission notes
 
