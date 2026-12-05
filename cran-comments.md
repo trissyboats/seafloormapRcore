@@ -20,7 +20,9 @@ with tests; sites inside every limit score exactly as in 0.1.0. Replacing
 * This is a new submission.
 * Possibly misspelled words in DESCRIPTION: "JONSWAP" (the Joint North Sea
   Wave Project wave spectrum), "sessile" / "Sessile" (organisms fixed to the
-  seabed) and "et al." (in the Roberts et al. citation) are spelled correctly.
+  seabed), "et al." (in the Roberts et al. citation) and "profiler" (in
+  "current-profiler", an acoustic instrument that measures water currents)
+  are spelled correctly.
 
 ## Test environments
 
